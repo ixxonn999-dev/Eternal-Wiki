@@ -29,6 +29,8 @@ input{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid #4b
 .msg b{font-family:Silkscreen,monospace;font-size:12px;color:#0b6fa5}
 .msg button{padding:0 6px;margin-left:6px;font-size:10px}
 .send{display:flex;gap:6px}
+.send button{white-space:nowrap}
+.msg img{display:block;max-width:100%;max-height:300px;border:3px solid #4b93bd}
 </style>
 </head>
 <body>
@@ -95,6 +97,29 @@ async function loadMe() {
   me = session ? (await db.from("profiles").select("*").eq("id", session.user.id).single()).data : null;
 }
 
+const PICS = `${URL_}/storage/v1/object/public/pictures/`;
+
+// Shrinks photos before upload (this also removes location data from them)
+async function shrink(file) {
+  if (file.type === "image/gif") return file;
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(done => c.toBlob(done, "image/jpeg", 0.8));
+}
+
+function content(body) {
+  const [first, ...rest] = body.split("\n");
+  if (!first.startsWith(PICS)) return [document.createTextNode(body)];
+  const img = el("img"); img.src = first; img.alt = "picture"; img.loading = "lazy";
+  img.onclick = () => window.open(first, "_blank", "noopener");
+  return [img, document.createTextNode(rest.join("\n"))];
+}
+
 function showChat(room, page) {
   const list = el("div"); list.id = "chat";
   page.append(list);
@@ -109,12 +134,15 @@ function showChat(room, page) {
     const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
     list.replaceChildren(...data.reverse().map(m => {
       const row = el("div", "", "msg");
-      row.append(el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username + ": "), document.createTextNode(m.body));
+      row.append(el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username + ": "), ...content(m.body));
       const staff = me?.role === "staff" && !me.banned;
       if (me && (staff || m.user_id === me.id)) row.append(button("✕", async () => {
         if (!confirm("Delete this message?")) return;
         const {error} = await db.from("messages").delete().eq("id", m.id);
-        if (!fail(error)) refresh();
+        if (fail(error)) return;
+        const first = m.body.split("\n")[0];
+        if (first.startsWith(PICS)) await db.storage.from("pictures").remove([first.slice(PICS.length)]);
+        refresh();
       }));
       if (staff && m.user_id !== me.id && m.profiles.role !== "staff") row.append(button("Ban", async () => {
         if (!confirm(`Ban ${m.profiles.username}?`)) return;
@@ -133,7 +161,31 @@ function showChat(room, page) {
   const canTalk = me && !me.banned && (room !== "announcements" || me.role === "staff");
   input.disabled = !canTalk;
   input.placeholder = canTalk ? "Message" : !me ? "Sign in to chat" : me.banned ? "You are banned" : "Staff only";
-  form.append(input, send);
+  const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  const pick = button("📷", () => file.click());
+  pick.setAttribute("aria-label", "Send a picture");
+  pick.disabled = !canTalk;
+  file.onchange = async () => {
+    const chosen = file.files[0];
+    file.value = "";
+    if (!chosen || !confirm("Send this picture?")) return;
+    pick.disabled = true; pick.textContent = "⏳";
+    try {
+      const blob = await shrink(chosen);
+      if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
+      const path = `${me.id}/${Date.now()}.${blob.type.split("/")[1]}`;
+      const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
+      if (up.error) throw up.error;
+      const caption = input.value.trim().slice(0, 300);
+      const {error} = await db.from("messages").insert({room, body: PICS + path + (caption ? "\n" + caption : "")});
+      if (error) throw error;
+      input.value = "";
+      await refresh();
+      list.scrollTop = list.scrollHeight;
+    } catch (e) { alert(e.message); }
+    pick.disabled = false; pick.textContent = "📷";
+  };
+  form.append(pick, file, input, send);
   form.onsubmit = async e => {          // Send also refreshes the chat
     e.preventDefault();
     const body = input.value.trim();
