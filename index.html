@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eternal SMP</title>
+<style>
+body{margin:0;background:#0f0d17;color:#ece9f5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{color:#8b5cf6;text-align:center}
+.card{display:block;background:#1a1726;border:1px solid #2e2942;border-radius:10px;padding:14px;margin-bottom:10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+small{color:#9a93b3;display:block}
+button{font:inherit;background:#8b5cf6;color:#fff;border:0;border-radius:8px;padding:6px 14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Eternal SMP</h1>
+<div class="card" id="news" hidden></div>
+<div class="card" id="server" hidden>Server IP: <b id="ip"></b> <button id="copy">Copy</button><small id="status">Checking server...</small></div>
+<div id="links"></div>
+</main>
+<script>
+// ===== EDIT THESE, THEN COMMIT =====
+const REPO = "ixxonn999-dev/Eternal-SMP";
+const SERVER_IP = "";                     // example: "yourserver.aternos.me"
+const BEDROCK_PORT = "";                  // Bedrock players' port from Aternos
+const DISCORD = "";                       // your Discord invite link
+const ANNOUNCEMENT = "Welcome to Eternal SMP!";
+// ===================================
+
+const $ = id => document.getElementById(id);
+const forum = `https://github.com/${REPO}/discussions`;
+const link = (href, title, text) => {
+  const a = document.createElement("a");
+  a.className = "card"; a.href = href; a.textContent = title;
+  const s = document.createElement("small"); s.textContent = text;
+  a.append(s); $("links").append(a);
+};
+
+if (ANNOUNCEMENT) { $("news").textContent = "📢 " + ANNOUNCEMENT; $("news").hidden = false; }
+link(forum + "/categories/announcements", "📣 Announcements", "News from the staff");
+link(forum + "/categories/general", "💬 General", "Talk about anything");
+link(forum + "/categories/show-and-tell", "🏰 Builds", "Show off your builds");
+link(forum + "/categories/q-a", "❓ Help", "Ask for help");
+link(forum + "/categories/ideas", "💡 Suggestions", "Ideas for the server");
+if (DISCORD) link(DISCORD, "🎮 Discord", "Join our server");
+link(forum, "🛠️ Staff: manage the forum", "Staff sign in to GitHub to pin, lock and moderate");
+
+if (SERVER_IP) {
+  $("server").hidden = false;
+  $("ip").textContent = SERVER_IP + (BEDROCK_PORT ? ` (Bedrock port ${BEDROCK_PORT})` : "");
+  $("copy").onclick = () => navigator.clipboard.writeText(SERVER_IP);
+  fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVER_IP))
+    .then(r => r.json())
+    .then(d => {
+      // Aternos can answer while the server is off, showing 0 max players
+      $("status").textContent = d.online && d.players?.max > 0 && !/offline/i.test(d.version || "")
+        ? `🟢 Online: ${d.players.online}/${d.players.max} players` : "🔴 Offline";
+    })
+    .catch(() => $("status").textContent = "Status unavailable");
+}
+</script>
+</body>
+</html>
