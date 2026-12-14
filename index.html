@@ -38,7 +38,24 @@ nav a.new::after{content:"";position:absolute;top:-7px;right:-7px;width:14px;hei
 .swatch{width:40px;height:40px;margin:6px 6px 0 0;border:3px solid #fff}
 .swatch.on{outline:3px solid #12354d}
 .send button{white-space:nowrap}
-.msg img{display:block;max-width:100%;max-height:300px;border:3px solid #4b93bd}
+.msg img:not(.avatar){display:block;max-width:100%;max-height:300px;border:3px solid #4b93bd}
+.avatar{border-radius:50%}
+.avatar.big{width:96px;height:96px}
+.dc{background:#1d6fb8;color:#eef8ff;border-radius:16px;overflow:hidden;font:15px system-ui,sans-serif;max-width:420px;margin:10px 0;box-shadow:0 8px 24px #0005}
+.dc .banner{height:100px}
+.dc .top{margin:-52px 16px 0}
+.dc .avatar.big{border:6px solid #1d6fb8;margin:0;background:#a0c3ff}
+.dc .names{padding:8px 16px 0;overflow-wrap:anywhere}
+.dc h2{margin:0;color:#fff;font:700 22px system-ui,sans-serif}
+.dc .handle{font-weight:600}
+.dc .badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:#155a99;font-size:13px}
+.dc .body{margin:12px;padding:12px;border-radius:10px;background:#155a99;overflow-wrap:anywhere;white-space:pre-wrap}
+.dc .body b{font-size:12px;color:#fff;margin:10px 0 2px;text-transform:uppercase}
+.dc .body b:first-child{margin-top:0}
+.dc .banner img{width:100%;height:100%;object-fit:cover;display:block}
+.preview{height:100px;border:3px solid #4b93bd;margin:6px 0}
+.preview img{width:100%;height:100%;object-fit:cover;display:block}
+input[type=color]{height:48px;padding:2px}
 </style>
 </head>
 <body>
@@ -158,60 +175,110 @@ function markSeen(room, id) {
   dot(room, false);
 }
 
+// Shown until a member uploads their own picture
+const NO_PFP = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720"><rect width="720" height="720" fill="#a0c3ff"/><g fill="#4374e0"><ellipse cx="359" cy="277" rx="132" ry="136"/><path d="M136 720V572C136 500 250 460 364 460S586 500 586 572V720z"/></g></svg>');
+
 const face = (p, big) => {
-  const ok = p.avatar && p.avatar.startsWith(PICS);
-  const e = el(ok ? "img" : "span", "", big ? "avatar big" : "avatar");
-  if (ok) { e.src = p.avatar; e.alt = ""; }
+  const e = el("img", "", big ? "avatar big" : "avatar");
+  e.src = p.avatar && p.avatar.startsWith(PICS) ? p.avatar : NO_PFP;
+  e.alt = "";
   return e;
 };
 
-const FIELDS = [["char_name","Character name",40], ["race","Race",30], ["height","Height",20], ["gender","Gender",30]];
+// Banner: the uploaded picture, or else a plain colour
+const bannerOf = (p, cls) => {
+  const e = el("div", "", cls);
+  e.style.background = p.banner_color || p.color || "#3fb0ee";
+  if (p.banner && p.banner.startsWith(PICS)) {
+    const img = el("img"); img.src = p.banner; img.alt = "";
+    e.append(img);
+  }
+  return e;
+};
 
-// Another member's profile, opened by tapping their name
+const FIELDS = [["char_name","Display name",40], ["race","Status",30], ["height","Height",20], ["gender","Pronouns",30]];
+
+// Another member's profile, opened by tapping their name (Discord-style card)
 async function showUser(id, page) {
-  const card = el("div", "Loading...", "card");
+  const card = el("div", "Loading...", "dc");
   page.append(button("← Back", () => history.back()), card);
   const {data: p, error} = await db.from("profiles").select("*").eq("id", id).single();
   if (error) { card.textContent = "Could not load this profile."; return; }
-  const name = el("h2", (p.role === "staff" ? "⭐ " : "") + p.username);
-  name.style.color = p.color;
-  card.replaceChildren(face(p, true), name,
-    ...FIELDS.map(([key, label]) => el("div", `${label}: ${p[key] || "-"}`, "text")),
-    el("small", "About"), el("div", p.bio || "-", "text"));
+
+  const banner = bannerOf(p, "banner");
+  const top = el("div", "", "top");
+  top.append(face(p, true));
+
+  const names = el("div", "", "names");
+  const handle = el("div", "@" + p.username + (p.gender ? " · " + p.gender : ""), "handle");
+  names.append(el("h2", p.char_name || p.username), handle);
+  if (p.race) names.append(el("div", "💬 " + p.race));
+  names.append(el("span", p.role === "staff" ? "⭐ Staff" : "🟦 Member", "badge"));
+
+  const body = el("div", "", "body");
+  [["About me", p.bio], ["Height", p.height]].forEach(([label, value]) => {
+    if (value) body.append(el("b", label), el("div", value));
+  });
+  if (!body.children.length) body.textContent = "Nothing here yet.";
+  card.replaceChildren(banner, top, names, body);
 }
 
-// Profile picture and character creation, in the Account tab
+// Edit your profile, in the Account tab
 function editCharacter(page) {
   const card = el("form", "", "card");
   let pic = face(me, true);
-  const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
-  const pick = button("📷 Profile picture", () => file.click());
-  file.onchange = async () => {
-    const chosen = file.files[0];
-    file.value = "";
-    if (!chosen) return;
-    pick.disabled = true;
-    try {
-      const blob = await shrink(chosen);
-      if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
-      const path = `${me.id}/avatar-${Date.now()}.${blob.type.split("/")[1]}`;
-      const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
-      if (up.error) throw up.error;
-      const {error} = await db.from("profiles").update({avatar: PICS + path}).eq("id", me.id);
-      if (error) throw error;
-      if (me.avatar?.startsWith(PICS)) await db.storage.from("pictures").remove([me.avatar.slice(PICS.length)]);
-      me.avatar = PICS + path;
-      const next = face(me, true); pic.replaceWith(next); pic = next;
-    } catch (e) { alert(e.message); }
-    pick.disabled = false;
+  // Uploads a picture and saves it as your "avatar" or "banner"
+  const uploader = (column, label, done) => {
+    const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+    const pick = button(label, () => file.click());
+    file.onchange = async () => {
+      const chosen = file.files[0];
+      file.value = "";
+      if (!chosen) return;
+      pick.disabled = true;
+      try {
+        const blob = await shrink(chosen);
+        if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
+        const path = `${me.id}/${column}-${Date.now()}.${blob.type.split("/")[1]}`;
+        const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
+        if (up.error) throw up.error;
+        const {error} = await db.from("profiles").update({[column]: PICS + path}).eq("id", me.id);
+        if (error) throw error;
+        await removeFile(me[column]);
+        me[column] = PICS + path;
+        done();
+      } catch (e) { alert(e.message); }
+      pick.disabled = false;
+    };
+    return [pick, file];
   };
-  card.append(el("b", "My character"), pic, pick, file);
+  const removeFile = async url => {
+    if (url?.startsWith(PICS)) await db.storage.from("pictures").remove([url.slice(PICS.length)]);
+  };
+
+  let banner = bannerOf(me, "preview");
+  const showBanner = () => { const next = bannerOf(me, "preview"); banner.replaceWith(next); banner = next; };
+  const colour = el("input"); colour.type = "color";
+  colour.value = me.banner_color || me.color || "#3fb0ee";
+  colour.onchange = async () => {   // picking a colour replaces a banner picture
+    const {error} = await db.from("profiles").update({banner_color: colour.value, banner: ""}).eq("id", me.id);
+    if (fail(error)) return;
+    await removeFile(me.banner);
+    me.banner = ""; me.banner_color = colour.value;
+    showBanner();
+  };
+
+  card.append(el("b", "My profile"), pic, ...uploader("avatar", "📷 Profile picture", () => {
+      const next = face(me, true); pic.replaceWith(next); pic = next;
+    }),
+    el("small", "Banner"), banner, ...uploader("banner", "🖼 Banner picture", showBanner),
+    el("small", "Or pick a banner colour"), colour);
   FIELDS.forEach(([key, label, max]) => {
     const i = el("input"); Object.assign(i, {name:key, placeholder:label, maxLength:max, value: me[key] || ""});
     card.append(i);
   });
-  const bio = el("textarea"); Object.assign(bio, {name:"bio", placeholder:"About your character", maxLength:500, rows:4, value: me.bio || ""});
-  card.append(bio, el("button", "Save character"), el("small", "Everyone can see this. Do not add real personal details."));
+  const bio = el("textarea"); Object.assign(bio, {name:"bio", placeholder:"About me", maxLength:500, rows:4, value: me.bio || ""});
+  card.append(bio, el("button", "Save profile"), el("small", "Everyone can see this. Do not add real personal details."));
   card.onsubmit = async e => {
     e.preventDefault();
     const {error} = await db.from("profiles").update(Object.fromEntries(new FormData(card))).eq("id", me.id);
