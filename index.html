@@ -29,6 +29,9 @@ input{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid #4b
 .msg b{font-family:Silkscreen,monospace;font-size:12px;color:#0b6fa5}
 .msg button{padding:0 6px;margin-left:6px;font-size:10px}
 .send{display:flex;gap:6px}
+textarea{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid #4b93bd;margin-bottom:8px}
+.avatar{width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:6px;border:2px solid #4b93bd;background:#8fd3fa;display:inline-block}
+.avatar.big{width:120px;height:120px;border-width:3px;display:block;margin:8px 0}
 nav a{position:relative}
 nav a.new::after{content:"";position:absolute;top:-7px;right:-7px;width:14px;height:14px;border-radius:50%;background:#e53935;border:2px solid #fff}
 .swatch{width:40px;height:40px;margin:6px 6px 0 0;border:3px solid #fff}
@@ -154,6 +157,68 @@ function markSeen(room, id) {
   dot(room, false);
 }
 
+const face = (p, big) => {
+  const ok = p.avatar && p.avatar.startsWith(PICS);
+  const e = el(ok ? "img" : "span", "", big ? "avatar big" : "avatar");
+  if (ok) { e.src = p.avatar; e.alt = ""; }
+  return e;
+};
+
+const FIELDS = [["char_name","Character name",40], ["race","Race",30], ["height","Height",20], ["gender","Gender",30]];
+
+// Another member's profile, opened by tapping their name
+async function showUser(id, page) {
+  const card = el("div", "Loading...", "card");
+  page.append(button("← Back", () => history.back()), card);
+  const {data: p, error} = await db.from("profiles").select("*").eq("id", id).single();
+  if (error) { card.textContent = "Could not load this profile."; return; }
+  const name = el("h2", (p.role === "staff" ? "⭐ " : "") + p.username);
+  name.style.color = p.color;
+  card.replaceChildren(face(p, true), name,
+    ...FIELDS.map(([key, label]) => el("div", `${label}: ${p[key] || "-"}`, "text")),
+    el("small", "About"), el("div", p.bio || "-", "text"));
+}
+
+// Profile picture and character creation, in the Account tab
+function editCharacter(page) {
+  const card = el("form", "", "card");
+  let pic = face(me, true);
+  const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  const pick = button("📷 Profile picture", () => file.click());
+  file.onchange = async () => {
+    const chosen = file.files[0];
+    file.value = "";
+    if (!chosen) return;
+    pick.disabled = true;
+    try {
+      const blob = await shrink(chosen);
+      if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
+      const path = `${me.id}/avatar-${Date.now()}.${blob.type.split("/")[1]}`;
+      const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
+      if (up.error) throw up.error;
+      const {error} = await db.from("profiles").update({avatar: PICS + path}).eq("id", me.id);
+      if (error) throw error;
+      if (me.avatar?.startsWith(PICS)) await db.storage.from("pictures").remove([me.avatar.slice(PICS.length)]);
+      me.avatar = PICS + path;
+      const next = face(me, true); pic.replaceWith(next); pic = next;
+    } catch (e) { alert(e.message); }
+    pick.disabled = false;
+  };
+  card.append(el("b", "My character"), pic, pick, file);
+  FIELDS.forEach(([key, label, max]) => {
+    const i = el("input"); Object.assign(i, {name:key, placeholder:label, maxLength:max, value: me[key] || ""});
+    card.append(i);
+  });
+  const bio = el("textarea"); Object.assign(bio, {name:"bio", placeholder:"About your character", maxLength:500, rows:4, value: me.bio || ""});
+  card.append(bio, el("button", "Save character"), el("small", "Everyone can see this. Do not add real personal details."));
+  card.onsubmit = async e => {
+    e.preventDefault();
+    const {error} = await db.from("profiles").update(Object.fromEntries(new FormData(card))).eq("id", me.id);
+    if (!fail(error)) alert("Saved");
+  };
+  page.append(card);
+}
+
 function showChat(room, page) {
   const list = el("div"); list.id = "chat";
   page.append(list);
@@ -171,7 +236,9 @@ function showChat(room, page) {
       const row = el("div", "", "msg");
       const who = el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username + ": ");
       if (m.profiles.color) who.style.color = m.profiles.color;
-      row.append(who, ...content(m.body));
+      const profile = el("a"); profile.href = `#/user/${m.user_id}`;
+      profile.append(face(m.profiles), who);
+      row.append(profile, ...content(m.body));
       const staff = me?.role === "staff" && !me.banned;
       if (me && (staff || m.user_id === me.id)) row.append(button("✕", async () => {
         if (!confirm("Delete this message?")) return;
@@ -273,6 +340,7 @@ function showAccount(page) {
       card.append(b);
     });
     page.append(card);
+    editCharacter(page);
     page.append(button("Sign out", async () => { await db.auth.signOut(); route(); }));
   } else {
     form("Sign in", [email, pass], "Sign in", async v => {
@@ -291,7 +359,7 @@ async function route() {
   const key = location.hash.split("/")[1] || "";
   if (db) await loadMe();
   if (mine !== turn) return;
-  const inner = key === "account" || Object.hasOwn(TABS, key);
+  const inner = key === "account" || key === "user" || Object.hasOwn(TABS, key);
   const page = el("div"); page.id = "page";
   $("page").replaceWith(page);
   $("home").hidden = inner;
@@ -300,6 +368,7 @@ async function route() {
   [...$("tabs").children].forEach(a => a.classList.toggle("on", a.hash === `#/${inner ? key : ""}`));
   if (inner && !db) page.append(el("div", "Chat is not set up yet: add the Supabase URL and key in index.html.", "card"));
   else if (key === "account") showAccount(page);
+  else if (key === "user") showUser(location.hash.split("/")[2], page);
   else if (inner) {
     const [icon, name, about] = TABS[key];
     page.append(el("h2", `${icon} ${name}`), el("small", about));
