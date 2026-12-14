@@ -29,6 +29,10 @@ input{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid #4b
 .msg b{font-family:Silkscreen,monospace;font-size:12px;color:#0b6fa5}
 .msg button{padding:0 6px;margin-left:6px;font-size:10px}
 .send{display:flex;gap:6px}
+nav a{position:relative}
+nav a.new::after{content:"";position:absolute;top:-7px;right:-7px;width:14px;height:14px;border-radius:50%;background:#e53935;border:2px solid #fff}
+.swatch{width:40px;height:40px;margin:6px 6px 0 0;border:3px solid #fff}
+.swatch.on{outline:3px solid #12354d}
 .send button{white-space:nowrap}
 .msg img{display:block;max-width:100%;max-height:300px;border:3px solid #4b93bd}
 </style>
@@ -120,6 +124,36 @@ function content(body) {
   return [img, document.createTextNode(rest.join("\n"))];
 }
 
+// Red dot on tabs with messages you have not seen (remembered on this device)
+let seen = null;
+try { seen = JSON.parse(localStorage.getItem("seen")); } catch {}
+const saveSeen = () => { try { localStorage.setItem("seen", JSON.stringify(seen)); } catch {} };
+const dot = (room, on) => {
+  const a = [...$("tabs").children].find(x => x.hash === `#/${room}`);
+  a?.classList.toggle("new", on);
+};
+
+async function badges() {
+  if (!db) return;
+  const latest = await Promise.all(Object.keys(TABS).map(async room => {
+    let q = db.from("messages").select("id").eq("room", room);
+    if (me) q = q.neq("user_id", me.id);
+    const {data, error} = await q.order("id", {ascending:false}).limit(1);
+    return [room, error ? 0 : data[0]?.id || 0];
+  }));
+  if (!seen) { seen = Object.fromEntries(latest); saveSeen(); }
+  const open = location.hash.split("/")[1];
+  latest.forEach(([room, id]) => dot(room, room !== open && id > (seen[room] || 0)));
+}
+
+function markSeen(room, id) {
+  if (document.hidden) return;
+  seen = seen || {};
+  seen[room] = Math.max(seen[room] || 0, id);
+  saveSeen();
+  dot(room, false);
+}
+
 function showChat(room, page) {
   const list = el("div"); list.id = "chat";
   page.append(list);
@@ -127,14 +161,17 @@ function showChat(room, page) {
 
   refresh = async () => {
     const mine = ++request;
-    const {data, error} = await db.from("messages").select("*, profiles(username,role)")
+    const {data, error} = await db.from("messages").select("*, profiles(*)")
       .eq("room", room).order("id", {ascending:false}).limit(100);
     if (mine !== request) return;
     if (error) { list.textContent = "Could not load chat. Press Send to retry."; return; }
+    if (data.length) markSeen(room, data[0].id);
     const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
     list.replaceChildren(...data.reverse().map(m => {
       const row = el("div", "", "msg");
-      row.append(el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username + ": "), ...content(m.body));
+      const who = el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username + ": ");
+      if (m.profiles.color) who.style.color = m.profiles.color;
+      row.append(who, ...content(m.body));
       const staff = me?.role === "staff" && !me.banned;
       if (me && (staff || m.user_id === me.id)) row.append(button("✕", async () => {
         if (!confirm("Delete this message?")) return;
@@ -223,6 +260,19 @@ function showAccount(page) {
       const {error} = await db.from("profiles").update({username: v.username}).eq("id", me.id);
       if (!fail(error)) { alert("Saved"); route(); }
     });
+    const card = el("div", "", "card");
+    card.append(el("b", "Name colour"));
+    ["#0b6fa5","#c62828","#ad1457","#6a1b9a","#2e7d32","#b34700","#6d4c41","#111111"].forEach(color => {
+      const b = button("", async () => {
+        const {error} = await db.from("profiles").update({color}).eq("id", me.id);
+        if (!fail(error)) route();
+      });
+      b.className = me.color === color ? "swatch on" : "swatch";
+      b.style.background = color;
+      b.setAttribute("aria-label", "Name colour " + color);
+      card.append(b);
+    });
+    page.append(card);
     page.append(button("Sign out", async () => { await db.auth.signOut(); route(); }));
   } else {
     form("Sign in", [email, pass], "Sign in", async v => {
@@ -255,6 +305,7 @@ async function route() {
     page.append(el("h2", `${icon} ${name}`), el("small", about));
     showChat(key, page);
   }
+  badges();
   scrollTo(0, 0);
 }
 
@@ -269,7 +320,8 @@ if (DISCORD) link(DISCORD, "🎮 Discord", "Join our server");
 
 if (!URL_.includes("YOUR-PROJECT") && window.supabase) {
   db = window.supabase.createClient(URL_, KEY);
-  db.channel("chat").on("postgres_changes", {event:"*", schema:"public", table:"messages"}, () => refresh()).subscribe();
+  db.channel("chat").on("postgres_changes", {event:"*", schema:"public", table:"messages"}, () => { refresh(); badges(); }).subscribe();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); badges(); } });
 }
 addEventListener("hashchange", route);
 route();
