@@ -6,56 +6,72 @@
 <title>Eternal SMP</title>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
+:root{--h:202;--s:1}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#12354d;font:14px/1.6 Silkscreen,monospace;background:#bfe6fb repeating-conic-gradient(#bfe6fb 0 25%,#b2dff8 0 50%) 0 0/128px 128px}
+body{margin:0;min-height:100vh;color:hsl(var(--h) calc(var(--s) * 62%) 19%);font:14px/1.6 Silkscreen,monospace;background:hsl(var(--h) calc(var(--s) * 88%) 87%) repeating-conic-gradient(hsl(var(--h) calc(var(--s) * 88%) 87%) 0 25%,hsl(var(--h) calc(var(--s) * 83%) 84%) 0 50%) 0 0/128px 128px}
 main{max-width:640px;margin:auto;padding:16px}
 h1{margin:14px 0}
 h1 svg{width:100%;max-width:420px;height:auto;display:block}
-h2{font-size:22px;margin:12px 0 0;color:#0b5c8a}
+h2{font-size:22px;margin:12px 0 0;color:hsl(var(--h) calc(var(--s) * 85%) 29%)}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.card,nav a,button{border:3px solid;border-color:#fff #4b93bd #4b93bd #fff}
-.card{display:block;background:#eaf7ff;box-shadow:4px 4px 0 #0b5c8a33;padding:14px;margin-bottom:10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.card,nav a,button{border:3px solid;border-color:#fff hsl(var(--h) calc(var(--s) * 46%) 52%) hsl(var(--h) calc(var(--s) * 46%) 52%) #fff}
+.card{display:block;background:hsl(var(--h) calc(var(--s) * 100%) 96%);box-shadow:4px 4px 0 hsl(var(--h) calc(var(--s) * 85%) 29% / 0.20);padding:14px;margin-bottom:10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
 .card b{display:block}
-nav a,button{background:#8fd3fa;color:#0c3149;font:12px Silkscreen,monospace;padding:8px 12px;text-decoration:none;cursor:pointer}
-nav a.on{background:#3fb0ee;border-color:#2a81b4 #bfe9ff #bfe9ff #2a81b4}
-small{display:block;color:#3d6a86}
+nav a,button{background:hsl(var(--h) calc(var(--s) * 91%) 77%);color:hsl(var(--h) calc(var(--s) * 72%) 17%);font:12px Silkscreen,monospace;padding:8px 12px;text-decoration:none;cursor:pointer}
+nav a.on{background:hsl(var(--h) calc(var(--s) * 84%) 59%);border-color:hsl(var(--h) calc(var(--s) * 62%) 44%) hsl(var(--h) calc(var(--s) * 100%) 87%) hsl(var(--h) calc(var(--s) * 100%) 87%) hsl(var(--h) calc(var(--s) * 62%) 44%)}
+small{display:block;color:hsl(var(--h) calc(var(--s) * 37%) 38%)}
 .text{white-space:pre-wrap;font-family:system-ui,sans-serif}
-#chat{background:#fff;border:3px solid #4b93bd;padding:0 8px;margin:10px 0;min-height:200px}
+#chat{background:#fff;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);padding:0 8px;margin:10px 0;min-height:200px}
 [hidden]{display:none!important}
-input{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid #4b93bd;background:#fff;color:#12354d}
+input{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);background:#fff;color:hsl(var(--h) calc(var(--s) * 62%) 19%)}
 .card input{margin-bottom:8px}
 #chat{height:55vh;overflow-y:auto;padding:8px}
 .msg{font-family:system-ui,sans-serif;overflow-wrap:anywhere;margin-bottom:6px}
-.msg b{font-family:Silkscreen,monospace;font-size:12px;color:#0b6fa5}
+.msg b{font-family:Silkscreen,monospace;font-size:12px;color:hsl(var(--h) calc(var(--s) * 88%) 35%)}
 .msg button{padding:0 6px;margin-left:6px;font-size:10px}
 .send{display:flex;gap:6px}
-textarea{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid #4b93bd;margin-bottom:8px}
+textarea{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);margin-bottom:8px}
 .msg a{white-space:nowrap;text-decoration:none;color:inherit}
-.avatar{width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:6px;border:2px solid #4b93bd;background:#8fd3fa;display:inline-block}
+.avatar{width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:6px;border:2px solid hsl(var(--h) calc(var(--s) * 46%) 52%);background:hsl(var(--h) calc(var(--s) * 91%) 77%);display:inline-block}
 .avatar.big{width:120px;height:120px;border-width:3px;display:block;margin:8px 0}
 nav a{position:relative}
 nav a.new::after{content:"";position:absolute;top:-7px;right:-7px;width:14px;height:14px;border-radius:50%;background:#e53935;border:2px solid #fff}
 .swatch{width:40px;height:40px;margin:6px 6px 0 0;border:3px solid #fff}
-.swatch.on{outline:3px solid #12354d}
+.swatch.on{outline:3px solid hsl(var(--h) calc(var(--s) * 62%) 19%)}
 .send button{white-space:nowrap}
-.msg img:not(.avatar){display:block;max-width:100%;max-height:300px;border:3px solid #4b93bd}
+.msg img:not(.avatar){display:block;max-width:100%;max-height:300px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%)}
 .avatar{border-radius:50%}
 .avatar.big{width:96px;height:96px}
-.dc{background:#1d6fb8;color:#eef8ff;border-radius:16px;overflow:hidden;font:15px system-ui,sans-serif;max-width:420px;margin:10px 0;box-shadow:0 8px 24px #0005}
+.dc{background:hsl(var(--h) calc(var(--s) * 73%) 42%);color:hsl(var(--h) calc(var(--s) * 100%) 97%);border-radius:16px;overflow:hidden;font:15px system-ui,sans-serif;max-width:420px;margin:10px 0;box-shadow:0 8px 24px #0005}
 .dc .banner{height:100px}
 .dc .top{margin:-52px 16px 0}
-.dc .avatar.big{border:6px solid #1d6fb8;margin:0;background:#a0c3ff}
+.dc .avatar.big{border:6px solid hsl(var(--h) calc(var(--s) * 73%) 42%);margin:0;background:hsl(var(--h) calc(var(--s) * 100%) 81%)}
 .dc .names{padding:8px 16px 0;overflow-wrap:anywhere}
 .dc h2{margin:0;color:#fff;font:700 22px system-ui,sans-serif}
 .dc .handle{font-weight:600}
-.dc .badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:#155a99;font-size:13px}
-.dc .body{margin:12px;padding:12px;border-radius:10px;background:#155a99;overflow-wrap:anywhere;white-space:pre-wrap}
+.dc .badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:hsl(var(--h) calc(var(--s) * 76%) 34%);font-size:13px}
+.dc .body{margin:12px;padding:12px;border-radius:10px;background:hsl(var(--h) calc(var(--s) * 76%) 34%);overflow-wrap:anywhere;white-space:pre-wrap}
 .dc .body b{font-size:12px;color:#fff;margin:10px 0 2px;text-transform:uppercase}
 .dc .body b:first-child{margin-top:0}
 .dc .banner img{width:100%;height:100%;object-fit:cover;display:block}
-.preview{height:100px;border:3px solid #4b93bd;margin:6px 0}
+.preview{height:100px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);margin:6px 0}
 .preview img{width:100%;height:100%;object-fit:cover;display:block}
 input[type=color]{height:48px;padding:2px}
+#bg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat}
+body.pic{background:none}
+body.pic main{background:hsl(var(--h) calc(var(--s) * 80%) 92% / .85);min-height:100vh}
+body.dark{color:#e8eef4;background:#10151c repeating-conic-gradient(#10151c 0 25%,#141b24 0 50%) 0 0/128px 128px}
+body.dark.pic{background:none}
+body.dark.pic main{background:#10151cd9}
+body.dark .card,body.dark #chat,body.dark input,body.dark textarea{background:#1b242f;color:#e8eef4}
+body.dark .card,body.dark nav a,body.dark button{border-color:#4a5a6c #0a0e13 #0a0e13 #4a5a6c}
+body.dark nav a,body.dark button{background:#2b3846;color:#e8eef4}
+body.dark nav a.on{background:hsl(var(--h) calc(var(--s) * 60%) 34%)}
+body.dark h2,body.dark .dc h2{color:#fff}
+body.dark small{color:#9fb1c2}
+body.dark .msg b{filter:brightness(1.8) saturate(.8)}
+body.dark .swatch{border-color:#fff}
+body.dark .swatch.on{outline-color:#fff}
 </style>
 </head>
 <body>
@@ -113,7 +129,7 @@ function drawLogo() {
     F[ch].split(" ").forEach((row, y) => [...row].forEach((bit, i) => { if (bit === "1") d += `M${x + i} ${y}h1v1h-1z`; }));
     x += 6;
   }
-  $("logo").innerHTML = `<svg viewBox="0 0 ${x} 8" shape-rendering="crispEdges"><path d="${d}" fill="#08466b" transform="translate(.5 .5)"/><path d="${d}" fill="#38b6ff"/></svg>`;
+  $("logo").innerHTML = `<svg viewBox="0 0 ${x} 8" shape-rendering="crispEdges"><path d="${d}" style="fill:hsl(var(--h) calc(var(--s) * 86%) 23%)" transform="translate(.5 .5)"/><path d="${d}" style="fill:hsl(var(--h) calc(var(--s) * 100%) 61%)"/></svg>`;
 }
 
 
@@ -421,6 +437,69 @@ function showAccount(page) {
   }
 }
 
+// Personal look: saved on this device only
+const THEMES = [["Light blue",202,1], ["Pink",335,1], ["Purple",265,1], ["Green",135,.7], ["Orange",28,1], ["Red",0,.9], ["Grey",210,.15]];
+let look = {h:202, s:1, dark:false}, wallpaper = "";
+try {
+  look = {...look, ...JSON.parse(localStorage.getItem("look"))};
+  wallpaper = localStorage.getItem("wallpaper") || "";
+} catch {}
+
+function applyLook() {
+  document.documentElement.style.setProperty("--h", look.h);
+  document.documentElement.style.setProperty("--s", look.s);
+  document.body.classList.toggle("dark", !!look.dark);
+  document.body.classList.toggle("pic", !!wallpaper);
+  let bg = $("bg");
+  if (!bg) { bg = el("div"); bg.id = "bg"; document.body.prepend(bg); }
+  bg.style.backgroundImage = wallpaper ? `url("${wallpaper}")` : "none";
+}
+function setLook(change) {
+  Object.assign(look, change);
+  try { localStorage.setItem("look", JSON.stringify(look)); } catch {}
+  applyLook();
+}
+
+function themeCard(page) {
+  const card = el("div", "", "card");
+  card.append(el("b", "My theme"), el("small", "Only you see this. It stays on this device."));
+  THEMES.forEach(([name, h, sat]) => {
+    const b = button("", () => setLook({h, s:sat}));
+    b.className = "swatch"; b.setAttribute("aria-label", name); b.title = name;
+    b.style.background = `hsl(${h} ${sat * 90}% 60%)`;
+    card.append(b);
+  });
+  const dark = button(look.dark ? "☀ Light mode" : "🌙 Dark mode", () => {
+    setLook({dark: !look.dark});
+    dark.textContent = look.dark ? "☀ Light mode" : "🌙 Dark mode";
+  });
+
+  const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  const pick = button("🖼 Background picture", () => file.click());
+  file.onchange = async () => {
+    const chosen = file.files[0];
+    file.value = "";
+    if (!chosen) return;
+    try {
+      const blob = await shrink(chosen);
+      const data = await new Promise((done, bad) => {
+        const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob);
+      });
+      wallpaper = data;
+      applyLook();
+      try { localStorage.setItem("wallpaper", data); }
+      catch { alert("This picture is too big to remember. Try a smaller one."); }
+    } catch { alert("Could not open that picture."); }
+  };
+  const remove = button("Remove background", () => {
+    wallpaper = "";
+    try { localStorage.removeItem("wallpaper"); } catch {}
+    applyLook();
+  });
+  card.append(el("div"), dark, pick, file, remove);
+  page.append(card);
+}
+
 async function route() {
   const mine = ++turn;
   refresh = () => {};
@@ -435,7 +514,7 @@ async function route() {
   $("tabs").lastChild.textContent = me ? "👤 Account" : "👤 Sign in";
   [...$("tabs").children].forEach(a => a.classList.toggle("on", a.hash === `#/${inner ? key : ""}`));
   if (inner && !db) page.append(el("div", "Chat is not set up yet: add the Supabase URL and key in index.html.", "card"));
-  else if (key === "account") showAccount(page);
+  else if (key === "account") { showAccount(page); themeCard(page); }
   else if (key === "user") showUser(location.hash.split("/")[2], page);
   else if (inner) {
     const [icon, name, about] = TABS[key];
@@ -446,6 +525,7 @@ async function route() {
   scrollTo(0, 0);
 }
 
+applyLook();
 drawLogo();
 [["", "🏠 Home"], ...Object.entries(TABS).map(([k, t]) => [k, t[1]]), ["account", "👤 Sign in"]].forEach(([k, label]) => {
   const a = el("a", label); a.href = `#/${k}`; $("tabs").append(a);
