@@ -4,85 +4,212 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eternal SMP</title>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://ijonwyrtsuipkhqqpsbs.supabase.co">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--h:202;--s:1}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:hsl(var(--h) calc(var(--s) * 62%) 19%);font:14px/1.6 Silkscreen,monospace;background:hsl(var(--h) calc(var(--s) * 88%) 87%) repeating-conic-gradient(hsl(var(--h) calc(var(--s) * 88%) 87%) 0 25%,hsl(var(--h) calc(var(--s) * 83%) 84%) 0 50%) 0 0/128px 128px}
-main{max-width:640px;margin:auto;padding:16px}
-h1{margin:14px 0}
-h1 svg{width:100%;max-width:420px;height:auto;display:block}
-h2{font-size:22px;margin:12px 0 0;color:hsl(var(--h) calc(var(--s) * 85%) 29%)}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.card,nav a,button{border:3px solid;border-color:#fff hsl(var(--h) calc(var(--s) * 46%) 52%) hsl(var(--h) calc(var(--s) * 46%) 52%) #fff}
-.card{display:block;background:hsl(var(--h) calc(var(--s) * 100%) 96%);box-shadow:4px 4px 0 hsl(var(--h) calc(var(--s) * 85%) 29% / 0.20);padding:14px;margin-bottom:10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
-.card b{display:block}
-nav a,button{background:hsl(var(--h) calc(var(--s) * 91%) 77%);color:hsl(var(--h) calc(var(--s) * 72%) 17%);font:12px Silkscreen,monospace;padding:8px 12px;text-decoration:none;cursor:pointer}
-nav a.on{background:hsl(var(--h) calc(var(--s) * 84%) 59%);border-color:hsl(var(--h) calc(var(--s) * 62%) 44%) hsl(var(--h) calc(var(--s) * 100%) 87%) hsl(var(--h) calc(var(--s) * 100%) 87%) hsl(var(--h) calc(var(--s) * 62%) 44%)}
-small{display:block;color:hsl(var(--h) calc(var(--s) * 37%) 38%)}
-.text{white-space:pre-wrap;font-family:system-ui,sans-serif}
-#chat{background:#fff;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);padding:0 8px;margin:10px 0;min-height:200px}
+:root{--h:202;--s:1;--sat:calc(var(--s) * 90%);
+--ink:hsl(var(--h) calc(var(--s) * 55%) 14%);--dim:hsl(var(--h) calc(var(--s) * 30%) 34%);
+--accent:hsl(var(--h) var(--sat) 40%);--accent2:hsl(calc(var(--h) + 45) var(--sat) 46%);
+--glass:rgb(255 255 255 / .5);--solid:rgb(255 255 255 / .75);--edge:rgb(255 255 255 / .85);
+--page:hsl(var(--h) calc(var(--s) * 75%) 90%);--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+body.dark{--ink:#eef4fb;--dim:#a9bbcd;--accent:hsl(var(--h) var(--sat) 46%);--accent2:hsl(calc(var(--h) + 45) var(--sat) 42%);
+--glass:rgb(30 42 58 / .55);--solid:rgb(16 24 36 / .7);--edge:rgb(255 255 255 / .16);--page:hsl(var(--h) calc(var(--s) * 35%) 8%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{background:var(--page);margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
 [hidden]{display:none!important}
-input{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);background:#fff;color:hsl(var(--h) calc(var(--s) * 62%) 19%)}
-.card input{margin-bottom:8px}
-#chat{height:55vh;overflow-y:auto;padding:8px}
-.msg{font-family:system-ui,sans-serif;overflow-wrap:anywhere;margin-bottom:6px}
-.msg b{font-family:Silkscreen,monospace;font-size:12px;color:hsl(var(--h) calc(var(--s) * 88%) 35%)}
-.msg button{padding:0 6px;margin-left:6px;font-size:10px}
-.send{display:flex;gap:6px}
-textarea{width:100%;font:16px system-ui,sans-serif;padding:9px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);margin-bottom:8px}
-.msg a{white-space:nowrap;text-decoration:none;color:inherit}
-.avatar{width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:6px;border:2px solid hsl(var(--h) calc(var(--s) * 46%) 52%);background:hsl(var(--h) calc(var(--s) * 91%) 77%);display:inline-block}
-.avatar.big{width:120px;height:120px;border-width:3px;display:block;margin:8px 0}
-nav a{position:relative}
-nav a.new::after{content:"";position:absolute;top:-7px;right:-7px;width:14px;height:14px;border-radius:50%;background:#e53935;border:2px solid #fff}
-.swatch{width:40px;height:40px;margin:6px 6px 0 0;border:3px solid #fff}
-.swatch.on{outline:3px solid hsl(var(--h) calc(var(--s) * 62%) 19%)}
-.send button{white-space:nowrap}
-.msg img:not(.avatar){display:block;max-width:100%;max-height:300px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%)}
-.avatar{border-radius:50%}
-.avatar.big{width:96px;height:96px}
-.dc{background:hsl(var(--h) calc(var(--s) * 73%) 42%);color:hsl(var(--h) calc(var(--s) * 100%) 97%);border-radius:16px;overflow:hidden;font:15px system-ui,sans-serif;max-width:420px;margin:10px 0;box-shadow:0 8px 24px #0005}
-.dc .banner{height:100px}
-.dc .top{margin:-52px 16px 0}
-.dc .avatar.big{border:6px solid hsl(var(--h) calc(var(--s) * 73%) 42%);margin:0;background:hsl(var(--h) calc(var(--s) * 100%) 81%)}
-.dc .names{padding:8px 16px 0;overflow-wrap:anywhere}
-.dc h2{margin:0;color:#fff;font:700 22px system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:18px 16px 130px;min-height:100vh}
+
+/* animated gradient behind the glass; each theme sets --g1..3 and --b1..3 */
+#blobs,#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#blobs{background:linear-gradient(-45deg,var(--g1),var(--g2),var(--g3),var(--g2),var(--g1));background-size:100% 100%}
+#blobs i{will-change:transform;position:absolute;width:75vmax;height:75vmax;border-radius:50%;opacity:.6;animation:drift 18s ease-in-out infinite alternate;
+background:radial-gradient(closest-side,var(--b1),transparent)}
+#blobs i:nth-child(1){top:-30vmax;left:-30vmax}
+#blobs i:nth-child(2){top:25%;right:-42vmax;animation-delay:-7s;background:radial-gradient(closest-side,var(--b2),transparent)}
+#blobs i:nth-child(3){bottom:-36vmax;left:-20vmax;animation-delay:-12s;background:radial-gradient(closest-side,var(--b3),transparent)}
+body.dark #blobs{background-image:linear-gradient(-45deg,#050a14,color-mix(in srgb,var(--b2) 34%,#050a14),#070d1a,color-mix(in srgb,var(--b1) 26%,#050a14),#050a14)}
+body.dark #blobs i{opacity:.28}
+#bg{background:center/cover no-repeat}
+body.pic #blobs{display:none}
+body.pic{--glass:rgb(255 255 255 / .8)}
+body.dark.pic{--glass:rgb(20 28 40 / .8)}
+
+/* liquid glass */
+.card,nav,#chat,.send,.hero{background:var(--glass);border:1px solid var(--edge);
+box-shadow:inset 0 1px 0 var(--edge),inset 0 -8px 20px rgb(255 255 255 / .08),0 12px 32px rgb(10 30 60 / .14)}
+.card{display:block;border-radius:26px;padding:18px;margin:0 0 14px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.card b{display:block;font-weight:800;margin-bottom:4px}
+small{display:block;color:var(--dim);font-size:13px}
+.text{white-space:pre-wrap}
+
+.hero{border-radius:32px;padding:30px 20px;margin-bottom:14px;text-align:center}
+h1{margin:0;font-size:clamp(34px,11vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;
+background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.hero p{margin:8px 0 0;color:var(--dim);font-weight:600}
+h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 4px 0}
+h2+small{margin:0 4px 12px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:10px 18px;margin:4px 4px 4px 0;border:1px solid var(--edge);border-radius:999px;background:var(--solid);
+font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 var(--edge),0 4px 12px rgb(10 30 60 / .12);transition:transform .35s var(--spring),opacity .2s}
+form .card button,form.card>button:not([type=button]),.send button:last-child{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
+button:active,a.card:active,nav a:active{transform:scale(.94)}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,textarea{width:100%;font-size:16px;padding:12px 16px;border:1px solid var(--edge);border-radius:18px;background:var(--solid)}
+.card input,.card textarea{margin:6px 0}
+input[type=color]{height:52px;padding:6px}
+
+/* bottom dock */
+nav{position:fixed;z-index:5;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:608px;margin:auto;
+display:flex;gap:2px;padding:6px;border-radius:30px;overflow-x:auto;scrollbar-width:none}
+nav a{position:relative;z-index:1;flex:1 0 0;min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px 1px;
+border-radius:24px;color:var(--dim);text-decoration:none;font-size:10px;font-weight:700;white-space:nowrap;transition:color .3s,transform .35s var(--spring)}
+nav a i{font-style:normal;font-size:21px;line-height:1.3}
+nav a.on{color:var(--ink)}
+nav a.new::after{content:"";position:absolute;top:6px;right:8px;width:11px;height:11px;border-radius:50%;background:#e53935;border:2px solid #fff;animation:pulse 1.8s infinite}
+#drop{position:absolute;top:6px;left:0;height:56px;width:0;border-radius:24px;background:var(--solid);box-shadow:inset 0 1px 0 var(--edge),0 4px 14px rgb(10 30 60 / .18);
+transition:transform .55s var(--spring),width .4s var(--ease)}
+
+/* chat */
+#chat{height:calc(100vh - 290px);height:calc(100dvh - 290px);min-height:260px;overflow-y:auto;border-radius:28px;padding:14px;margin-bottom:10px;scroll-behavior:smooth}
+.msg{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:14px;overflow-wrap:anywhere}
+.msg.mine{align-items:flex-end}
+.msg.in{animation:pop .45s var(--spring) both}
+.msg a{display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;white-space:nowrap;margin-bottom:4px}
+.msg b{font-size:13px;font-weight:800;color:#0b6fa5}
+.bubble{max-width:85%;padding:9px 15px;border-radius:6px 20px 20px 20px;background:var(--solid);border:1px solid var(--edge);white-space:pre-wrap;box-shadow:0 3px 10px rgb(10 30 60 / .08)}
+.msg.mine .bubble{border-radius:20px 6px 20px 20px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
+.bubble img{display:block;max-width:100%;max-height:300px;border-radius:14px;margin:3px 0;cursor:pointer}
+.acts button{min-height:30px;padding:2px 12px;margin:4px 4px 0 0;font-size:11px;box-shadow:none;background:transparent;color:var(--dim)}
+.send{display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px}
+.send button{margin:0;flex:none;white-space:nowrap}
+.send input{min-width:0;border-radius:999px}
+
+.avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#a0c3ff;border:2px solid var(--edge)}
+.avatar.big{width:96px;height:96px;display:block;margin:8px 0;border-width:4px}
+.swatch{width:44px;height:44px;margin:6px 8px 0 0;padding:0;border:3px solid #fff}
+.swatch.on{outline:3px solid var(--ink);outline-offset:2px}
+.preview{height:110px;border-radius:20px;overflow:hidden;margin:8px 0}
+.preview img,.dc .banner img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* liquid glass profile card */
+.dc{--cc:hsl(var(--h) var(--sat) 36%);position:relative;background:color-mix(in srgb,var(--cc) 70%,transparent);color:#fff;border:1px solid rgb(255 255 255 / .55);border-radius:30px;overflow:hidden;margin:10px 0 14px;
+box-shadow:inset 0 1px 1px rgb(255 255 255 / .8),inset 0 -10px 24px rgb(255 255 255 / .12),0 18px 40px rgb(10 30 60 / .28)}
+.dc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgb(255 255 255 / .28),transparent 38%,transparent 72%,rgb(255 255 255 / .12))}
+.dc.light{color:#0d1b2a}
+.dc .banner{height:120px}
+.dc .top{margin:-52px 16px 0;position:relative}
+.dc .avatar.big{border:5px solid rgb(255 255 255 / .7);margin:0}
+.dc .names{padding:8px 18px 0;overflow-wrap:anywhere}
+.dc h2{margin:0;color:inherit}
 .dc .handle{font-weight:600}
-.dc .badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:hsl(var(--h) calc(var(--s) * 76%) 34%);font-size:13px}
-.dc .body{margin:12px;padding:12px;border-radius:10px;background:hsl(var(--h) calc(var(--s) * 76%) 34%);overflow-wrap:anywhere;white-space:pre-wrap}
-.dc .body b{font-size:12px;color:#fff;margin:10px 0 2px;text-transform:uppercase}
+.dc .badge{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:rgb(255 255 255 / .2);border:1px solid rgb(255 255 255 / .45);font-size:13px}
+.dc .body{margin:14px;padding:14px;border-radius:20px;background:rgb(0 0 0 / .2);border:1px solid rgb(255 255 255 / .28);overflow-wrap:anywhere;white-space:pre-wrap}
+.dc.light .body{background:rgb(255 255 255 / .45)}
+.dc .body b{display:block;font-size:12px;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.06em}
 .dc .body b:first-child{margin-top:0}
-.dc .banner img{width:100%;height:100%;object-fit:cover;display:block}
-.preview{height:100px;border:3px solid hsl(var(--h) calc(var(--s) * 46%) 52%);margin:6px 0}
-.preview img{width:100%;height:100%;object-fit:cover;display:block}
-input[type=color]{height:48px;padding:2px}
-#bg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat}
-body.pic{background:none}
-body.pic main{background:hsl(var(--h) calc(var(--s) * 80%) 92% / .85);min-height:100vh}
-body.dark{color:#e8eef4;background:#10151c repeating-conic-gradient(#10151c 0 25%,#141b24 0 50%) 0 0/128px 128px}
-body.dark.pic{background:none}
-body.dark.pic main{background:#10151cd9}
-body.dark .card,body.dark #chat,body.dark input,body.dark textarea{background:#1b242f;color:#e8eef4}
-body.dark .card,body.dark nav a,body.dark button{border-color:#4a5a6c #0a0e13 #0a0e13 #4a5a6c}
-body.dark nav a,body.dark button{background:#2b3846;color:#e8eef4}
-body.dark nav a.on{background:hsl(var(--h) calc(var(--s) * 60%) 34%)}
-body.dark h2,body.dark .dc h2{color:#fff}
-body.dark small{color:#9fb1c2}
-body.dark .msg b{filter:brightness(1.8) saturate(.8)}
-body.dark .swatch{border-color:#fff}
-body.dark .swatch.on{outline-color:#fff}
+body.dark .msg b{filter:brightness(1.8) saturate(.8);text-shadow:0 0 3px rgb(255 255 255 / .55)}
+
+/* motion */
+#page>*{animation:rise .55s var(--ease) both}
+#page>:nth-child(2){animation-delay:.05s}
+#page>:nth-child(3){animation-delay:.1s}
+#page>:nth-child(4){animation-delay:.15s}
+#page>:nth-child(n+5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.85)}}
+@keyframes drift{to{transform:translate(14vmax,10vmax) scale(1.2)}}
+@keyframes flow{to{background-position:-200% center}}
+@keyframes pulse{50%{transform:scale(1.3)}}
+/* announcement bar */
+#news{position:relative;overflow:hidden}
+#news::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-110%);
+background:linear-gradient(105deg,transparent 30%,rgb(255 255 255 / .55) 50%,transparent 70%);animation:sheen 4.5s ease-in-out 1s infinite}
+body.dark #news::after{opacity:.35}
+#news .pix{animation:ring 4.5s ease-in-out 1s infinite}
+nav a.new::after{animation:dot-in .5s var(--spring) both,pulse 1.8s .5s infinite}
+@keyframes drop-in{from{opacity:0;transform:translateY(-36px) scale(.9)}}
+@keyframes sheen{45%,100%{transform:translateX(110%)}}
+@keyframes ring{6%,18%{transform:rotate(-16deg) scale(1.25)}12%,24%{transform:rotate(14deg) scale(1.25)}32%{transform:none}}
+@keyframes dot-in{from{opacity:0;transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,.dc h2,.hero h1{font-family:"Crimson Text",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+h1{font-size:clamp(38px,12vw,64px)}
+.hero h1{background:none;color:var(--ink);animation:none}
+.hero h1::after{content:"";display:block;width:64px;height:3px;margin:14px auto 6px;border-radius:3px;background:#7fd4c9}
+h2{font-size:32px}
+.dc h2{font-size:28px}
+.card>b{font-family:"Crimson Text",Georgia,serif;font-size:21px;font-weight:600}
+.pix{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em;shape-rendering:crispEdges}
+.pix.solo{margin:0;width:1.45em;height:1.45em;vertical-align:-.35em}
+nav a i{display:flex;height:28px;align-items:center}
+nav a .pix{width:24px;height:24px;margin:0}
+/* home widgets */
+.bar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
+.bar button{margin:0;min-height:40px;padding:6px 16px;font-size:13px;
+}
+.editing .bar{position:sticky;top:8px;z-index:4}
+#widgets{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.widget{position:relative;min-width:0;display:flex;-webkit-touch-callout:none}
+.widget.w{grid-column:1/-1}
+.widget.in{animation:rise .55s var(--ease) both}
+.widget>.in-w{flex:1;min-width:0;margin:0;padding:16px;background:color-mix(in srgb,var(--tint,transparent) 34%,var(--glass))}
+.widget>a.in-w{transition:transform .35s var(--spring);-webkit-user-select:none;user-select:none}
+.widget>.hero{padding:28px 16px}
+.widget.s h1{font-size:30px}
+.widget.s>a.card>b{font-size:19px}
+.widget b.big{font:600 40px/1.1 "Crimson Text",Georgia,serif;margin:0}
+.widget .line{font-size:13px;margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.widget textarea{min-height:90px;resize:vertical;margin:6px 0 0}
+.widget .photo{width:100%;height:140px;object-fit:cover;border-radius:18px;display:block;margin-bottom:8px}
+.ctl{display:none}
+.editing #widgets{gap:22px 14px}
+.editing .widget{min-height:96px}
+.editing .widget{-webkit-user-select:none;user-select:none}
+.editing .widget>.in-w{pointer-events:none;animation:jiggle .28s ease-in-out infinite alternate}
+.editing .widget:nth-child(even)>.in-w{animation-delay:-.14s}
+.editing .ctl{display:flex;align-items:center;justify-content:center;position:absolute;z-index:2;min-width:36px;min-height:36px;margin:0;padding:4px 10px;font-size:13px}
+.ctl.del{top:-8px;left:-6px;background:#e5484d;color:#fff;font-size:20px}
+.ctl.size{top:-8px;right:-6px}
+.ctl.tint{bottom:-8px;left:-6px}
+.ctl.move{bottom:-8px;right:-6px;touch-action:none;cursor:grab}
+.widget.drag{z-index:3;opacity:.92}
+.widget.drag>.in-w{animation:none;box-shadow:0 22px 44px rgb(10 30 60 / .35)}
+#sheet{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:608px;margin:auto;max-height:50vh;overflow-y:auto;animation:rise .45s var(--spring) both}
+@keyframes jiggle{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+@property --g1{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --g2{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --g3{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --b1{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --b2{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --b3{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --accent{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --accent2{syntax:"<color>";inherits:true;initial-value:transparent}
+body{transition:--g1 .9s,--g2 .9s,--g3 .9s,--b1 .9s,--b2 .9s,--b3 .9s,--accent .6s,--accent2 .6s,color .4s}
+main{overflow-x:clip}
+.card,nav,#chat,.send,.hero{transition:background-color .45s,border-color .45s,color .4s}
+.widget>a.in-w,.widget>.in-w{transition:transform .35s var(--spring),background-color .45s}
+.dc{transition:background-color .55s var(--ease),color .3s}
+.swatch{transition:transform .35s var(--spring),outline-offset .25s}
+.swatch.on{transform:scale(1.12)}
+.bar button{animation:pop .4s var(--spring) both}
+.ctl{animation:pop .35s var(--spring) both}
+/* speed */
+nav,#sheet{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+#chat{overscroll-behavior:contain;contain:content}
+body.lite #blobs i,body.lite #news::after,body.lite #news .pix{animation:none}
+body.lite #news::after{display:none}
+body.lite nav,body.lite #sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--page)}
 </style>
 </head>
 <body>
+<div id="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav id="tabs" aria-label="Pages"></nav>
 <main>
-<h1 id="logo" aria-label="Eternal SMP"></h1>
-<nav id="tabs"></nav>
-<div id="home">
-<div class="card" id="news" hidden></div>
-<div class="card" id="server" hidden>Server IP: <b id="ip"></b> <button id="copy">Copy</button><small id="status">Checking server...</small></div>
-<div id="links"></div>
-</div>
+<div id="home"><div class="bar" id="bar"></div><div id="widgets"></div></div>
 <div id="page" hidden></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -97,17 +224,62 @@ const ANNOUNCEMENT = "Welcome to Eternal SMP!";
 // ===================================
 
 const $ = id => document.getElementById(id);
+// Pixel icons drawn for this site. Each letter is one coloured square.
+const PAL = {k:"#24324a", w:"#ffffff", r:"#e5484d", o:"#f59e42", y:"#ffd43b", g:"#3ecf6e", b:"#3b9cf6", p:"#8b5cf6", n:"#9a6a45", s:"#aab6c6", t:"#7fd4c9"};
+const ART = {
+  home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.wwwwwwww.|.wbbwwnnw.|.wbbwwnnw.|.wwwwwnnw.",
+  chat:".bbbbbbbb.|bwwwwwwwwb|bwwwwwwwwb|bwkwwkwkwb|bwwwwwwwwb|.bbbbbbbb.|..bb......|..b.......",
+  horn:"........rr|......rrrr|.sssrrrrrr|yssswwwwrr|yssswwwwrr|.sssrrrrrr|..nn..rrrr|..nn....rr",
+  castle:"r.......r.|s.s.ss.s.s|sssssssssss|.sssssssss.|.ssksssks..|.sssssssss.|.sssnnnsss.|.sssnnnsss.",
+  ask:"..rrrrr..|.rr...rr.|......rr.|.....rr..|....rr...|....rr...|.........|....rr...",
+  bulb:"..yyyyy..|.yywwyyy.|.ywyyyyy.|.yyyyyyy.|..yyyyy..|...sss...|...kkk...|....k....",
+  user:"...bbbb...|..bbbbbb..|..bbbbbb..|..bbbbbb..|...bbbb...|..........|..........|..bbbbbb..|.bbbbbbbb.|bbbbbbbbbb|bbbbbbbbbb",
+  camera:"...kkk....|kkkkkkkkkk|kssssssyk.k|ksskkkksssk|kskbbbbkssk|kskbwbbkssk|ksskkkksssk|kkkkkkkkkkk",
+  wait:"nnnnnnn|.syyys.|..sys..|...s...|..s.s..|.s.y.s.|.syyys.|nnnnnnn",
+  image:"nnnnnnnnnn|nbbbbbbbbn|nbyybbbbbn|nbyybbgbbn|nbbbbgggbn|nbgbggggbn|nggggggggn|nnnnnnnnnn",
+  sun:"....y....|.y..y..y.|..yyyyy..|..yooyy..|yyyoooyyy|..yyyyy..|.y..y..y.|....y....",
+  moon:"...yyy...|..yy.....|.yyy.....|.yyy.....|.yyyy....|.yyyyy.yy|..yyyyyy.|...yyyy..",
+  star:"....y....|...yyy...|...yyy...|yyyyyyyyy|.yyyyyyy.|..yyyyy..|.yyy.yyy.|.yy...yy.",
+  member:"bbbbbbbb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bbbbbbbb",
+  green:"..ggg..|.gwggg.|ggggggg|ggggggg|ggggggg|.ggggg.|..ggg..",
+  red:"..rrr..|.rwrrr.|rrrrrrr|rrrrrrr|rrrrrrr|.rrrrr.|..rrr..",
+  game:".kkkkkkkk.|kkwkkkkrkk|kwwwkkbkyk|kkwkkkkgkk|kkkkkkkkkk|kkk....kkk|kk......kk"
+};
+const EMOJI = {"🏠":"home","💬":"chat","📣":"horn","📢":"horn","🏰":"castle","❓":"ask","💡":"bulb","👤":"user","📷":"camera","⏳":"wait",
+  "🖼":"image","☀":"sun","🌙":"moon","⭐":"star","🟦":"member","🟢":"green","🔴":"red","🎮":"game"};
+
+function icon(name) {
+  const NS = "http://www.w3.org/2000/svg", rows = ART[name].split("|");
+  const wide = Math.max(...rows.map(r => r.length)), size = Math.max(wide, rows.length);
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `${(wide - size) / 2} ${(rows.length - size) / 2} ${size} ${size}`);
+  svg.setAttribute("class", "pix"); svg.setAttribute("aria-hidden", "true");
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    if (!PAL[c]) return;
+    const r = document.createElementNS(NS, "rect");
+    Object.entries({x, y, width:1.04, height:1.04, fill:PAL[c]}).forEach(([k, v]) => r.setAttribute(k, v));
+    svg.append(r);
+  }));
+  return svg;
+}
+
+// Sets text, swapping a leading emoji for its pixel icon
+function setText(e, text) {
+  const key = Object.keys(EMOJI).find(k => text.startsWith(k));
+  if (!key) { e.textContent = text; return; }
+  const rest = text.slice(key.length).replace(/^\uFE0F?\s*/, "");
+  const pic = icon(EMOJI[key]);
+  if (!rest) pic.classList.add("solo");
+  e.replaceChildren(pic, ...(rest ? [document.createTextNode(rest)] : []));
+}
+
 const TABS = {general:["💬","General","Talk about anything"], announcements:["📣","Announcements","News from the staff"],
   builds:["🏰","Builds","Show off your builds"], help:["❓","Help","Ask for help"], suggestions:["💡","Suggestions","Ideas for the server"]};
 const el = (tag, text, cls) => {
   const e = document.createElement(tag);
-  if (text) e.textContent = text;
+  if (text) setText(e, text);
   if (cls) e.className = cls;
   return e;
-};
-const link = (href, title, text, box = $("links")) => {
-  const a = el("a", "", "card"); a.href = href;
-  a.append(el("b", title), el("small", text)); box.append(a);
 };
 const button = (label, onclick) => {
   const b = el("button", label); b.type = "button"; b.onclick = onclick; return b;
@@ -116,35 +288,33 @@ const button = (label, onclick) => {
 let db = null, me = null, refresh = () => {}, turn = 0;
 const fail = error => { if (error) alert(error.message); return !!error; };
 
-// Blocky title, drawn here so it looks the same on every phone
-function drawLogo() {
-  const F = {E:"11111 10000 10000 11110 10000 10000 11111", T:"11111 00100 00100 00100 00100 00100 00100",
-    R:"11110 10001 10001 11110 10100 10010 10001", N:"10001 11001 11001 10101 10011 10011 10001",
-    A:"01110 10001 10001 11111 10001 10001 10001", L:"10000 10000 10000 10000 10000 10000 11111",
-    S:"01111 10000 10000 01110 00001 00001 11110", M:"10001 11011 10101 10101 10001 10001 10001",
-    P:"11110 10001 10001 11110 10000 10000 10000"};
-  let x = 0, d = "";
-  for (const ch of "ETERNAL SMP") {
-    if (ch === " ") { x += 4; continue; }
-    F[ch].split(" ").forEach((row, y) => [...row].forEach((bit, i) => { if (bit === "1") d += `M${x + i} ${y}h1v1h-1z`; }));
-    x += 6;
-  }
-  $("logo").innerHTML = `<svg viewBox="0 0 ${x} 8" shape-rendering="crispEdges"><path d="${d}" style="fill:hsl(var(--h) calc(var(--s) * 86%) 23%)" transform="translate(.5 .5)"/><path d="${d}" style="fill:hsl(var(--h) calc(var(--s) * 100%) 61%)"/></svg>`;
+// The glass "drop" that slides under the current tab
+function slide() {
+  const nav = $("tabs"), on = nav.querySelector("a.on"), drop = $("drop");
+  if (!on || !drop) return;
+  drop.style.width = on.offsetWidth + "px";
+  drop.style.transform = `translateX(${on.offsetLeft}px)`;
+  nav.scrollTo({left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "smooth"});
 }
+addEventListener("resize", slide);
+document.fonts?.ready.then(slide);
 
-
+let meAt = 0;
 async function loadMe() {
   const {data:{session}} = await db.auth.getSession();
-  me = session ? (await db.from("profiles").select("*").eq("id", session.user.id).single()).data : null;
+  if (!session) { me = null; return; }
+  if (me?.id === session.user.id && Date.now() - meAt < 30000) return;
+  me = (await db.from("profiles").select("*").eq("id", session.user.id).single()).data;
+  meAt = Date.now();
 }
 
 const PICS = `${URL_}/storage/v1/object/public/pictures/`;
 
 // Shrinks photos before upload (this also removes location data from them)
-async function shrink(file) {
+async function shrink(file, max = 1280) {
   if (file.type === "image/gif") return file;
   const img = await createImageBitmap(file);
-  const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const scale = Math.min(1, max / Math.max(img.width, img.height));
   const c = document.createElement("canvas");
   c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
   const g = c.getContext("2d");
@@ -197,7 +367,7 @@ const NO_PFP = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://ww
 const face = (p, big) => {
   const e = el("img", "", big ? "avatar big" : "avatar");
   e.src = p.avatar && p.avatar.startsWith(PICS) ? p.avatar : NO_PFP;
-  e.alt = "";
+  e.alt = ""; e.decoding = "async"; e.loading = "lazy";
   return e;
 };
 
@@ -216,12 +386,26 @@ const FIELDS = [["char_name","Display name",40], ["race","Status",30], ["height"
 
 // Another member's profile, opened by tapping their name (Discord-style card)
 async function showUser(id, page) {
-  const card = el("div", "Loading...", "dc");
-  page.append(button("← Back", () => history.back()), card);
+  const wait = el("div", "Loading...", "card");
+  page.append(button("← Back", () => history.back()), wait);
   const {data: p, error} = await db.from("profiles").select("*").eq("id", id).single();
-  if (error) { card.textContent = "Could not load this profile."; return; }
+  if (error) { wait.textContent = "Could not load this profile."; return; }
+  wait.replaceWith(profileCard(p));
+}
 
-  const banner = bannerOf(p, "banner");
+// Dark text on pale cards, white text on strong ones
+const isPale = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return r * .299 + g * .587 + b * .114 > 150;
+};
+function tintCard(card, colour) {
+  if (colour) card.style.setProperty("--cc", colour); else card.style.removeProperty("--cc");
+  card.classList.toggle("light", !!colour && isPale(colour));
+}
+
+function profileCard(p) {
+  const card = el("div", "", "dc");
+  tintCard(card, p.card_color);
   const top = el("div", "", "top");
   top.append(face(p, true));
 
@@ -236,11 +420,38 @@ async function showUser(id, page) {
     if (value) body.append(el("b", label), el("div", value));
   });
   if (!body.children.length) body.textContent = "Nothing here yet.";
-  card.replaceChildren(banner, top, names, body);
+  card.append(bannerOf(p, "banner"), top, names, body);
+  return card;
+}
+
+// Pick the colour of your profile card (everyone sees it)
+function cardColour(page) {
+  let shown = profileCard(me);
+  const panel = el("div", "", "card");
+  panel.append(el("b", "Profile card colour"), el("small", "Everyone sees this on your profile."));
+  const picker = el("input"); picker.type = "color"; picker.value = me.card_color || "#1d6fb8";
+  const save = async colour => {
+    const {error} = await db.from("profiles").update({card_color: colour}).eq("id", me.id);
+    if (error) {
+      alert(/card_color/.test(error.message) ? "Run the card colour code in Supabase first." : error.message);
+      tintCard(shown, me.card_color); return;
+    }
+    me.card_color = colour; tintCard(shown, colour);
+  };
+  picker.oninput = () => tintCard(shown, picker.value);
+  picker.onchange = () => save(picker.value);
+  ["#1d6fb8","#7c3aed","#db2777","#0f766e","#c2410c","#1f2937","#bfe3ff","#ffd1e3"].forEach(colour => {
+    const b = button("", () => { picker.value = colour; save(colour); });
+    b.className = "swatch"; b.style.background = colour; b.setAttribute("aria-label", "Card colour " + colour);
+    panel.append(b);
+  });
+  panel.append(picker, button("Use theme colour", () => save("")));
+  page.append(shown, panel);
+  return () => { const next = profileCard(me); shown.replaceWith(next); shown = next; };
 }
 
 // Edit your profile, in the Account tab
-function editCharacter(page) {
+function editCharacter(page, redraw = () => {}) {
   const card = el("form", "", "card");
   let pic = face(me, true);
   // Uploads a picture and saves it as your "avatar" or "banner"
@@ -253,7 +464,7 @@ function editCharacter(page) {
       if (!chosen) return;
       pick.disabled = true;
       try {
-        const blob = await shrink(chosen);
+        const blob = await shrink(chosen, column === "avatar" ? 320 : 1000);
         if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
         const path = `${me.id}/${column}-${Date.now()}.${blob.type.split("/")[1]}`;
         const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
@@ -263,6 +474,7 @@ function editCharacter(page) {
         await removeFile(me[column]);
         me[column] = PICS + path;
         done();
+        redraw();
       } catch (e) { alert(e.message); }
       pick.disabled = false;
     };
@@ -282,6 +494,7 @@ function editCharacter(page) {
     await removeFile(me.banner);
     me.banner = ""; me.banner_color = colour.value;
     showBanner();
+    redraw();
   };
 
   card.append(el("b", "My profile"), pic, ...uploader("avatar", "📷 Profile picture", () => {
@@ -298,50 +511,84 @@ function editCharacter(page) {
   card.onsubmit = async e => {
     e.preventDefault();
     const {error} = await db.from("profiles").update(Object.fromEntries(new FormData(card))).eq("id", me.id);
-    if (!fail(error)) alert("Saved");
+    if (fail(error)) return;
+    Object.assign(me, Object.fromEntries(new FormData(card)));
+    redraw();
+    alert("Saved");
   };
   page.append(card);
 }
 
+const chatCache = {};
 function showChat(room, page) {
   const list = el("div"); list.id = "chat";
   page.append(list);
   let request = 0;
+  const rows = new Map();
+  let first = true;
+
+  const makeRow = m => {
+    const row = el("div", "", "msg" + (m.user_id === me?.id ? " mine" : ""));
+    const who = el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username);
+    if (m.profiles.color) who.style.color = m.profiles.color;
+    const profile = el("a"); profile.href = `#/user/${m.user_id}`;
+    profile.append(face(m.profiles), who);
+    const bubble = el("div", "", "bubble"), acts = el("div", "", "acts");
+    bubble.append(...content(m.body));
+    row.append(profile, bubble, acts);
+    const staff = me?.role === "staff" && !me.banned;
+    if (me && (staff || m.user_id === me.id)) acts.append(button("Delete", async () => {
+      if (!confirm("Delete this message?")) return;
+      const {error} = await db.from("messages").delete().eq("id", m.id);
+      if (fail(error)) return;
+      const pic = m.body.split("\n")[0];
+      if (pic.startsWith(PICS)) await db.storage.from("pictures").remove([pic.slice(PICS.length)]);
+      refresh();
+    }));
+    if (staff && m.user_id !== me.id && m.profiles.role !== "staff") acts.append(button("Ban", async () => {
+      if (!confirm(`Ban ${m.profiles.username}?`)) return;
+      const {error} = await db.rpc("ban_user", {target: m.user_id});
+      if (!fail(error)) alert("Banned");
+    }));
+    return row;
+  };
+
+  // data is oldest first
+  const paint = data => {
+    const atBottom = first || list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+    const wanted = data.map((m, i) => {
+      const p = m.profiles, key = JSON.stringify([m.body, p.username, p.role, p.color, p.avatar]);
+      let item = rows.get(m.id);
+      if (!item || item.key !== key) {
+        const node = makeRow(m);
+        // animate only new arrivals, or the last few when the tab opens
+        if (!item && (!first || i >= data.length - 6)) {
+          node.classList.add("in");
+          node.addEventListener("animationend", () => node.classList.remove("in"), {once:true});
+        }
+        item = {key, node}; rows.set(m.id, item);
+      }
+      return item.node;
+    });
+    if (!wanted.length) { list.textContent = "No messages yet."; return; }
+    wanted.forEach((node, i) => { if (list.childNodes[i] !== node) list.insertBefore(node, list.childNodes[i] || null); });
+    while (list.childNodes.length > wanted.length) list.lastChild.remove();
+    first = false;
+    if (atBottom) list.scrollTop = list.scrollHeight;
+  };
 
   refresh = async () => {
     const mine = ++request;
     const {data, error} = await db.from("messages").select("*, profiles(*)")
       .eq("room", room).order("id", {ascending:false}).limit(100);
     if (mine !== request) return;
-    if (error) { list.textContent = "Could not load chat. Press Send to retry."; return; }
+    if (error) { if (!rows.size) list.textContent = "Could not load chat. Press Send to retry."; return; }
     if (data.length) markSeen(room, data[0].id);
-    const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
-    list.replaceChildren(...data.reverse().map(m => {
-      const row = el("div", "", "msg");
-      const who = el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username + ": ");
-      if (m.profiles.color) who.style.color = m.profiles.color;
-      const profile = el("a"); profile.href = `#/user/${m.user_id}`;
-      profile.append(face(m.profiles), who);
-      row.append(profile, ...content(m.body));
-      const staff = me?.role === "staff" && !me.banned;
-      if (me && (staff || m.user_id === me.id)) row.append(button("✕", async () => {
-        if (!confirm("Delete this message?")) return;
-        const {error} = await db.from("messages").delete().eq("id", m.id);
-        if (fail(error)) return;
-        const first = m.body.split("\n")[0];
-        if (first.startsWith(PICS)) await db.storage.from("pictures").remove([first.slice(PICS.length)]);
-        refresh();
-      }));
-      if (staff && m.user_id !== me.id && m.profiles.role !== "staff") row.append(button("Ban", async () => {
-        if (!confirm(`Ban ${m.profiles.username}?`)) return;
-        const {error} = await db.rpc("ban_user", {target: m.user_id});
-        if (!fail(error)) alert("Banned");
-      }));
-      return row;
-    }));
-    if (!data.length) list.textContent = "No messages yet.";
-    if (atBottom) list.scrollTop = list.scrollHeight;
+    data.reverse();
+    chatCache[room] = data;
+    paint(data);
   };
+  if (chatCache[room]) requestAnimationFrame(() => { if (first && list.isConnected) paint(chatCache[room]); });
 
   const form = el("form", "", "send");
   const input = el("input"); input.maxLength = 500;
@@ -357,7 +604,7 @@ function showChat(room, page) {
     const chosen = file.files[0];
     file.value = "";
     if (!chosen || !confirm("Send this picture?")) return;
-    pick.disabled = true; pick.textContent = "⏳";
+    pick.disabled = true; setText(pick, "⏳");
     try {
       const blob = await shrink(chosen);
       if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
@@ -371,7 +618,7 @@ function showChat(room, page) {
       await refresh();
       list.scrollTop = list.scrollHeight;
     } catch (e) { alert(e.message); }
-    pick.disabled = false; pick.textContent = "📷";
+    pick.disabled = false; setText(pick, "📷");
   };
   form.append(pick, file, input, send);
   form.onsubmit = async e => {          // Send also refreshes the chat
@@ -409,14 +656,14 @@ function showAccount(page) {
   if (me) {
     form("Change chat name", [name], "Save", async v => {
       const {error} = await db.from("profiles").update({username: v.username}).eq("id", me.id);
-      if (!fail(error)) { alert("Saved"); route(); }
+      if (!fail(error)) { meAt = 0; alert("Saved"); route(); }
     });
     const card = el("div", "", "card");
     card.append(el("b", "Name colour"));
     ["#0b6fa5","#c62828","#ad1457","#6a1b9a","#2e7d32","#b34700","#6d4c41","#111111"].forEach(color => {
       const b = button("", async () => {
         const {error} = await db.from("profiles").update({color}).eq("id", me.id);
-        if (!fail(error)) route();
+        if (!fail(error)) { meAt = 0; route(); }
       });
       b.className = me.color === color ? "swatch on" : "swatch";
       b.style.background = color;
@@ -424,7 +671,7 @@ function showAccount(page) {
       card.append(b);
     });
     page.append(card);
-    editCharacter(page);
+    editCharacter(page, cardColour(page));
     page.append(button("Sign out", async () => { await db.auth.signOut(); route(); }));
   } else {
     form("Sign in", [email, pass], "Sign in", async v => {
@@ -437,19 +684,281 @@ function showAccount(page) {
   }
 }
 
+// ---------- Home widgets (layout is saved on this device) ----------
+const store = {
+  get(key, other) { try { return JSON.parse(localStorage.getItem(key)) ?? other; } catch { return other; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
+};
+const toData = async file => {
+  const blob = await shrink(file);
+  return new Promise((done, bad) => {
+    const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob);
+  });
+};
+const TINTS = ["", "#0a84ff", "#ff5fa2", "#8b5cf6", "#22c55e", "#fb923c", "#64748b"];
+let editing = false;
+
+const linkCard = (href, title, text) => {
+  const a = el("a", "", "card"); a.href = href; a.draggable = false;
+  a.append(el("b", title), el("small", text)); return a;
+};
+const box = (title) => {
+  const d = el("div", "", "card");
+  if (title) d.append(el("b", title));
+  return d;
+};
+
+const WIDGETS = {
+  hero: {name:"Title", size:"w", make() {
+    const d = el("div", "", "hero");
+    d.append(el("h1", "Eternal SMP"), el("p", "Your community, all in one place")); return d; }},
+  news: {name:"Announcement", size:"w", ok: () => !!ANNOUNCEMENT, make() {
+    const d = el("div", "📢 " + ANNOUNCEMENT, "card"); d.id = "news"; return d; }},
+  clock: {name:"Clock", size:"s", make() {
+    const d = box(); d.append(el("b", "", "big clock"), el("small", "", "date")); tick(d); return d; }},
+  me: {name:"My profile", size:"s", make() {
+    if (!me) return linkCard("#/account", "👤 Sign in", "Pick your chat name");
+    const a = linkCard("#/account", me.username, me.role === "staff" ? "⭐ Staff" : "Member");
+    a.prepend(face(me)); return a; }},
+  latest: {name:"Latest in General", size:"w", make: () => preview("general", "💬 Latest in General")},
+  newsfeed: {name:"Latest announcements", size:"w", make: () => preview("announcements", "📣 Latest announcements")},
+  note: {name:"My note", size:"w", make() {
+    const d = box("My note"), t = el("textarea");
+    t.placeholder = "Only you can see this"; t.maxLength = 500; t.value = store.get("note", "");
+    t.oninput = () => store.set("note", t.value); d.append(t); return d; }},
+  photo: {name:"Photo", size:"s", make() {
+    const d = box(), img = el("img", "", "photo"), file = el("input");
+    file.type = "file"; file.accept = "image/*"; file.hidden = true; img.alt = "";
+    const saved = store.get("photo", "");
+    img.hidden = !saved; if (saved) img.src = saved;
+    file.onchange = async () => {
+      if (!file.files[0]) return;
+      try {
+        const data = await toData(file.files[0]);
+        img.src = data; img.hidden = false;
+        if (!store.set("photo", data)) alert("This picture is too big to remember.");
+      } catch { alert("Could not open that picture."); }
+    };
+    d.append(img, button("🖼 Photo", () => file.click()), file); return d; }},
+  server: {name:"Server status", size:"w", ok: () => !!SERVER_IP, make() {
+    const d = box("Server"), state = el("small", "Checking server...");
+    d.append(el("div", SERVER_IP + (BEDROCK_PORT ? ` (Bedrock port ${BEDROCK_PORT})` : "")),
+      state, button("Copy IP", () => navigator.clipboard.writeText(SERVER_IP)));
+    fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVER_IP)).then(r => r.json())
+      .then(r => setText(state, r.online && r.players?.max > 0 && !/offline/i.test(r.version || "")
+        ? `🟢 Online: ${r.players.online}/${r.players.max} players` : "🔴 Offline"))
+      .catch(() => state.textContent = "Status unavailable");
+    return d; }},
+  discord: {name:"Discord", size:"s", ok: () => !!DISCORD, make: () => linkCard(DISCORD, "🎮 Discord", "Join our server")},
+};
+Object.entries(TABS).forEach(([k, [icon, name, about]]) =>
+  WIDGETS[k] = {name, size:"s", make: () => linkCard(`#/${k}`, `${icon} ${name}`, about)});
+
+const DEFAULT_HOME = ["hero","news","clock","me","general","announcements","latest","builds","help","suggestions","server","discord"];
+const usable = id => WIDGETS[id] && (!WIDGETS[id].ok || WIDGETS[id].ok());
+const fresh = () => DEFAULT_HOME.map(id => ({id, size:WIDGETS[id].size, tint:""}));
+let layout = store.get("home", null);
+if (!Array.isArray(layout)) layout = fresh();
+const saveHome = () => store.set("home", layout);
+
+function preview(room, title) {
+  const a = linkCard(`#/${room}`, title, "");
+  a.dataset.room = room;
+  fillPreview(a);
+  return a;
+}
+async function fillPreview(card) {
+  const note = card.querySelector("small");
+  if (!db) { note.textContent = "Chat is not set up yet."; return; }
+  const {data, error} = await db.from("messages").select("*, profiles(username)")
+    .eq("room", card.dataset.room).order("id", {ascending:false}).limit(3);
+  card.querySelectorAll(".line").forEach(x => x.remove());
+  note.textContent = error ? "Could not load." : data.length ? "" : "Nothing yet.";
+  if (error) return;
+  data.slice().reverse().forEach(m => {
+    const text = m.body.startsWith(PICS) ? "📷 Picture" : m.body;
+    card.append(el("div", `${m.profiles.username}: ${text}`, "line"));
+  });
+}
+const refreshPreviews = () => document.querySelectorAll("#widgets [data-room]").forEach(fillPreview);
+
+function tick(root = document) {
+  const now = new Date();
+  root.querySelectorAll(".clock").forEach(e => e.textContent = now.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}));
+  root.querySelectorAll(".date").forEach(e => e.textContent = now.toLocaleDateString([], {weekday:"long", month:"short", day:"numeric"}));
+}
+setInterval(tick, 1000);
+
+function widget(item) {
+  const w = el("div", "", "widget " + item.size);
+  w.dataset.id = item.id;
+  const inner = WIDGETS[item.id].make();
+  inner.classList.add("in-w");
+  if (item.tint) inner.style.setProperty("--tint", item.tint);
+  const control = (cls, label, name, onclick) => {
+    const b = button(label, onclick); b.className = "ctl " + cls; b.setAttribute("aria-label", `${name} ${WIDGETS[item.id].name}`); return b;
+  };
+  const move = control("move", "✥ Move", "Move", null);
+  move.onpointerdown = e => startDrag(e, w);
+  w.append(inner,
+    control("del", "−", "Remove", async () => {
+      await motion(w, [{transform:"none", opacity:1}, {transform:"scale(.2)", opacity:0}], 240, "ease-in")?.finished;
+      layout = layout.filter(x => x !== item); saveHome(); renderHome();
+    }),
+    control("size", item.size === "w" ? "Small" : "Wide", "Resize", () => { item.size = item.size === "w" ? "s" : "w"; saveHome(); renderHome(); }),
+    control("tint", "Tint", "Colour", () => {
+      item.tint = TINTS[(TINTS.indexOf(item.tint) + 1) % TINTS.length]; saveHome();
+      inner.style.setProperty("--tint", item.tint || "transparent");
+    }),
+    move);
+  return w;
+}
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const SPRING = "cubic-bezier(.34,1.35,.64,1)";
+const motion = (node, frames, time = 450, easing = SPRING) =>
+  calm.matches ? null : node.animate(frames, {duration:time, easing});
+
+// Glide widgets from where they were to where they end up
+function glide(change) {
+  const grid = $("widgets");
+  const old = new Map([...grid.children].map(w => [w.dataset.id, w.getBoundingClientRect()]));
+  change();
+  [...grid.children].forEach(w => {
+    const a = old.get(w.dataset.id);
+    if (!a) { motion(w, [{transform:"scale(.4)", opacity:0}, {transform:"none", opacity:1}]); return; }
+    const b = w.getBoundingClientRect();
+    motion(w, [{transformOrigin:"top left", transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`},
+      {transformOrigin:"top left", transform:"none"}]);
+  });
+}
+function renderHome(animate) {
+  if (animate) paintHome(true); else glide(() => paintHome());
+}
+
+function paintHome(animate) {
+  $("home").classList.toggle("editing", editing);
+  $("sheet")?.remove();
+  const bar = editing
+    ? [button("＋ Add", openSheet), button("Reset", () => {
+        if (!confirm("Put the home screen back to default?")) return;
+        layout = fresh(); saveHome(); renderHome();
+      }), button("Done", () => { editing = false; renderHome(); })]
+    : [button("Edit Home", () => { editing = true; renderHome(); })];
+  $("bar").replaceChildren(...bar);
+  $("widgets").replaceChildren(...layout.filter(x => usable(x.id)).map((item, i) => {
+    const w = widget(item);
+    if (animate) { w.classList.add("in"); w.style.animationDelay = Math.min(i * 45, 360) + "ms"; }
+    return w;
+  }));
+}
+
+function openSheet() {
+  if ($("sheet")) { closeSheet(); return; }
+  const sheet = box("Add a widget"); sheet.id = "sheet";
+  const hidden = Object.keys(WIDGETS).filter(id => usable(id) && !layout.some(x => x.id === id));
+  if (!hidden.length) sheet.append(el("small", "Every widget is already on your home screen."));
+  hidden.forEach(id => sheet.append(button("＋ " + WIDGETS[id].name, () => {
+    layout.push({id, size:WIDGETS[id].size, tint:""}); saveHome(); renderHome();
+    $("widgets").lastChild.scrollIntoView({behavior:"smooth", block:"center"});
+  })));
+  sheet.append(el("div"), button("Close", closeSheet));
+  $("home").append(sheet);
+}
+
+async function closeSheet() {
+  const sheet = $("sheet");
+  if (!sheet) return;
+  await motion(sheet, [{transform:"none", opacity:1}, {transform:"translateY(60%)", opacity:0}], 260, "ease-in")?.finished;
+  sheet.remove();
+}
+
+// Drag a widget by its Move button
+function startDrag(e, w) {
+  e.preventDefault();
+  const grid = $("widgets"), start = w.getBoundingClientRect();
+  const grabX = e.clientX - start.left, grabY = e.clientY - start.top;
+  let last = null;
+  w.classList.add("drag");
+  const move = ev => {
+    const g = grid.getBoundingClientRect(), x = ev.clientX - g.left, y = ev.clientY - g.top;
+    const over = [...grid.children].find(o => o !== w &&
+      x > o.offsetLeft && x < o.offsetLeft + o.offsetWidth && y > o.offsetTop && y < o.offsetTop + o.offsetHeight);
+    if (over && over !== last) {
+      const others = [...grid.children].filter(o => o !== w).map(o => [o, o.offsetLeft, o.offsetTop]);
+      if (w.compareDocumentPosition(over) & Node.DOCUMENT_POSITION_FOLLOWING) over.after(w); else over.before(w);
+      others.forEach(([o, ox, oy]) => {
+        if (ox !== o.offsetLeft || oy !== o.offsetTop)
+          motion(o, [{transform:`translate(${ox - o.offsetLeft}px,${oy - o.offsetTop}px)`}, {transform:"none"}], 380);
+      });
+    }
+    last = over || null;
+    w.style.transform = `translate(${x - grabX - w.offsetLeft}px, ${y - grabY - w.offsetTop}px) scale(1.04)`;
+    if (ev.clientY < 90) scrollBy(0, -12); else if (ev.clientY > innerHeight - 130) scrollBy(0, 12);
+  };
+  const end = () => {
+    removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+    const from = w.style.transform || "none";
+    w.classList.remove("drag"); w.style.transform = "";
+    motion(w, [{transform:from}, {transform:"none"}]);
+    const order = [...grid.children].map(c => c.dataset.id);
+    const rank = item => order.includes(item.id) ? order.indexOf(item.id) : order.length;
+    layout.sort((a, b) => rank(a) - rank(b));
+    saveHome();
+  };
+  addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+}
+
+// Hold a widget to start editing, like on iOS
+function longPress() {
+  const grid = $("widgets");
+  let timer = 0, x = 0, y = 0, held = false;
+  const stop = () => clearTimeout(timer);
+  grid.addEventListener("pointerdown", e => {
+    held = false;
+    if (editing || e.target.closest("textarea,button,input")) return;
+    x = e.clientX; y = e.clientY;
+    timer = setTimeout(() => { held = true; editing = true; navigator.vibrate?.(20); renderHome(); }, 450);
+  });
+  grid.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 10) stop(); });
+  grid.addEventListener("pointerup", stop);
+  grid.addEventListener("pointercancel", stop);
+  grid.addEventListener("click", e => { if (held) { e.preventDefault(); e.stopPropagation(); held = false; } }, true);
+  grid.addEventListener("contextmenu", e => { if (!e.target.closest("textarea")) e.preventDefault(); });
+  addEventListener("scroll", stop, {passive:true});
+}
+
 // Personal look: saved on this device only
-const THEMES = [["Light blue",202,1], ["Pink",335,1], ["Purple",265,1], ["Green",135,.7], ["Orange",28,1], ["Red",0,.9], ["Grey",210,.15]];
+// name: [label, hue, strength, button colours, background gradient, glow colours]
+const THEMES = {
+  blue:   ["Ocean blue", 212, 1,   ["#0866d6","#3949d6"], ["#e3f2ff","#b0d8ff","#86baff"], ["#38bdf8","#3b82f6","#67e8f9"]],
+  pink:   ["Sakura",     335, 1,   ["#c22670","#9b35a6"], ["#ffedf5","#ffc6de","#f3b4ea"], ["#ff6fa8","#e879f9","#fda4af"]],
+  purple: ["Amethyst",   265, 1,   ["#6d3fd6","#8e2fbf"], ["#f1ecff","#d8c9ff","#bfb2fd"], ["#8b5cf6","#c084fc","#818cf8"]],
+  green:  ["Emerald",    150, .7,  ["#0f7a4f","#0b6e75"], ["#e8fbf0","#bdeecf","#98e0d8"], ["#34d399","#2dd4bf","#a3e635"]],
+  orange: ["Sunset",     28,  1,   ["#b04f08","#c0341f"], ["#fff4e4","#ffd8a8","#ffbfa3"], ["#fb923c","#fbbf24","#fb7185"]],
+  red:    ["Crimson",    0,   .9,  ["#c02626","#a81d55"], ["#ffeeee","#ffc9c9","#ffb0c0"], ["#f87171","#ef4444","#f472b6"]],
+  grey:   ["Graphite",   215, .15, ["#475569","#334155"], ["#f3f6fa","#d8dfe9","#bfc9d8"], ["#94a3b8","#cbd5e1","#a5b4c4"]],
+};
 let look = {h:202, s:1, dark:false}, wallpaper = "";
 try {
   look = {...look, ...JSON.parse(localStorage.getItem("look"))};
   wallpaper = localStorage.getItem("wallpaper") || "";
 } catch {}
 
+const weakDevice = (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4;
+const isLite = () => look.lite ?? weakDevice;
 function applyLook() {
-  document.documentElement.style.setProperty("--h", look.h);
-  document.documentElement.style.setProperty("--s", look.s);
+  // Looks saved before gradients only had a hue number
+  if (!THEMES[look.theme]) look.theme = {335:"pink", 265:"purple", 135:"green", 28:"orange", 0:"red", 210:"grey"}[look.h] || "blue";
+  const [, h, sat, accent, base, glow] = THEMES[look.theme], style = document.body.style;
+  document.documentElement.style.setProperty("--h", h);
+  document.documentElement.style.setProperty("--s", sat);
+  style.setProperty("--accent", accent[0]); style.setProperty("--accent2", accent[1]);
+  base.forEach((c, i) => style.setProperty("--g" + (i + 1), c));
+  glow.forEach((c, i) => style.setProperty("--b" + (i + 1), c));
   document.body.classList.toggle("dark", !!look.dark);
   document.body.classList.toggle("pic", !!wallpaper);
+  document.body.classList.toggle("lite", isLite());
   let bg = $("bg");
   if (!bg) { bg = el("div"); bg.id = "bg"; document.body.prepend(bg); }
   bg.style.backgroundImage = wallpaper ? `url("${wallpaper}")` : "none";
@@ -463,15 +972,18 @@ function setLook(change) {
 function themeCard(page) {
   const card = el("div", "", "card");
   card.append(el("b", "My theme"), el("small", "Only you see this. It stays on this device."));
-  THEMES.forEach(([name, h, sat]) => {
-    const b = button("", () => setLook({h, s:sat}));
-    b.className = "swatch"; b.setAttribute("aria-label", name); b.title = name;
-    b.style.background = `hsl(${h} ${sat * 90}% 60%)`;
+  Object.entries(THEMES).forEach(([key, [name, , , , base, glow]]) => {
+    const b = button("", () => {
+      setLook({theme:key});
+      card.querySelectorAll(".swatch").forEach(x => x.classList.toggle("on", x === b));
+    });
+    b.className = look.theme === key ? "swatch on" : "swatch"; b.setAttribute("aria-label", name); b.title = name;
+    b.style.background = `linear-gradient(135deg,${glow[0]},${glow[1]},${base[2]})`;
     card.append(b);
   });
   const dark = button(look.dark ? "☀ Light mode" : "🌙 Dark mode", () => {
     setLook({dark: !look.dark});
-    dark.textContent = look.dark ? "☀ Light mode" : "🌙 Dark mode";
+    setText(dark, look.dark ? "☀ Light mode" : "🌙 Dark mode");
   });
 
   const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
@@ -496,10 +1008,14 @@ function themeCard(page) {
     try { localStorage.removeItem("wallpaper"); } catch {}
     applyLook();
   });
-  card.append(el("div"), dark, pick, file, remove);
+  const saver = button("", () => { setLook({lite: !isLite()}); label(); });
+  const label = () => saver.textContent = "Battery saver: " + (isLite() ? "On" : "Off");
+  label();
+  card.append(el("div"), dark, pick, file, remove, saver, el("small", "Turn Battery saver on if the site feels slow."));
   page.append(card);
 }
 
+let lastTab = 0;
 async function route() {
   const mine = ++turn;
   refresh = () => {};
@@ -510,8 +1026,10 @@ async function route() {
   const page = el("div"); page.id = "page";
   $("page").replaceWith(page);
   $("home").hidden = inner;
+  editing = false;
+  if (!inner) renderHome(true); else $("sheet")?.remove();
   page.hidden = !inner;
-  $("tabs").lastChild.textContent = me ? "👤 Account" : "👤 Sign in";
+  $("tabs").lastChild.lastChild.textContent = me ? "Account" : "Sign in";
   [...$("tabs").children].forEach(a => a.classList.toggle("on", a.hash === `#/${inner ? key : ""}`));
   if (inner && !db) page.append(el("div", "Chat is not set up yet: add the Supabase URL and key in index.html.", "card"));
   else if (key === "account") { showAccount(page); themeCard(page); }
@@ -521,40 +1039,35 @@ async function route() {
     page.append(el("h2", `${icon} ${name}`), el("small", about));
     showChat(key, page);
   }
+  const order = ["", ...Object.keys(TABS), "account", "user"];
+  const at = Math.max(order.indexOf(inner ? key : ""), 0);
+  if (at !== lastTab) motion(inner ? page : $("home"), [{transform:`translateX(${at > lastTab ? 56 : -56}px)`}, {transform:"none"}], 480);
+  lastTab = at;
+  slide();
   badges();
   scrollTo(0, 0);
 }
 
 applyLook();
-drawLogo();
-[["", "🏠 Home"], ...Object.entries(TABS).map(([k, t]) => [k, t[1]]), ["account", "👤 Sign in"]].forEach(([k, label]) => {
-  const a = el("a", label); a.href = `#/${k}`; $("tabs").append(a);
+const drop = el("span"); drop.id = "drop"; $("tabs").append(drop);
+[["", "🏠", "Home"], ...Object.entries(TABS).map(([k, t]) => [k, t[0], t[1] === "Announcements" ? "News" : t[1] === "Suggestions" ? "Ideas" : t[1]]), ["account", "👤", "Sign in"]].forEach(([k, icon, label]) => {
+  const a = el("a"); a.href = `#/${k}`;
+  a.append(el("i", icon), el("span", label)); $("tabs").append(a);
 });
-if (ANNOUNCEMENT) { $("news").textContent = "📢 " + ANNOUNCEMENT; $("news").hidden = false; }
-link("#/account", "👤 Sign up or sign in", "Pick your chat name");
-Object.entries(TABS).forEach(([k, [icon, name, about]]) => link(`#/${k}`, `${icon} ${name}`, about));
-if (DISCORD) link(DISCORD, "🎮 Discord", "Join our server");
+longPress();
 
 if (!URL_.includes("YOUR-PROJECT") && window.supabase) {
   db = window.supabase.createClient(URL_, KEY);
-  db.channel("chat").on("postgres_changes", {event:"*", schema:"public", table:"messages"}, () => { refresh(); badges(); }).subscribe();
+  let pending = 0;
+  db.channel("chat").on("postgres_changes", {event:"*", schema:"public", table:"messages"}, () => {
+    clearTimeout(pending);
+    pending = setTimeout(() => { if (!document.hidden) { refresh(); badges(); refreshPreviews(); } }, 200);
+  }).subscribe();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); badges(); } });
 }
 addEventListener("hashchange", route);
 route();
 
-if (SERVER_IP) {
-  $("server").hidden = false;
-  $("ip").textContent = SERVER_IP + (BEDROCK_PORT ? ` (Bedrock port ${BEDROCK_PORT})` : "");
-  $("copy").onclick = () => navigator.clipboard.writeText(SERVER_IP);
-  fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(SERVER_IP))
-    .then(r => r.json())
-    .then(d => {
-      $("status").textContent = d.online && d.players?.max > 0 && !/offline/i.test(d.version || "")
-        ? `🟢 Online: ${d.players.online}/${d.players.max} players` : "🔴 Offline";
-    })
-    .catch(() => $("status").textContent = "Status unavailable");
-}
 </script>
 </body>
 </html>
