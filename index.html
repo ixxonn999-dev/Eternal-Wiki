@@ -197,38 +197,61 @@ main{overflow-x:clip}
 .swatch.on{transform:scale(1.12)}
 .bar button{animation:pop .4s var(--spring) both}
 .ctl{animation:pop .35s var(--spring) both}
+button.pick{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
 /* speed */
 nav,#sheet{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 #chat{overscroll-behavior:contain;contain:content}
 body.lite #blobs i,body.lite #news::after,body.lite #news .pix{animation:none}
 body.lite #news::after{display:none}
 body.lite nav,body.lite #sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--page)}
-/* desktop layout: computers only, phones and tablets keep the layout above */
-@media (min-width:1024px) and (pointer:fine){
-body{padding-left:260px}
-main{max-width:1120px;padding:28px 32px 40px}
-nav{left:20px;top:20px;bottom:20px;right:auto;width:220px;margin:0;flex-direction:column;gap:4px;padding:12px;overflow:hidden auto}
-nav::before{content:"ETERNAL SMP";font:400 24px/1.2 "Crimson Text",Georgia,serif;text-align:center;padding:12px 0 18px}
-nav a{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 14px;font-size:15px;border-radius:18px}
-nav a:hover{color:var(--ink);background:rgb(255 255 255 / .2)}
-nav a.on:hover{background:none}
-nav a.new::after{top:19px;right:14px}
-#drop{border-radius:18px}
-#widgets{grid-template-columns:repeat(4,1fr);gap:18px}
-.widget.w{grid-column:span 2}
-.widget.w[data-id=hero],.widget.w[data-id=news]{grid-column:1/-1}
-.widget>.hero{padding:44px 16px}
-a.card:hover{transform:translateY(-3px)}
-button:hover:not(:disabled){filter:brightness(1.07)}
-#chat{height:calc(100dvh - 215px)}
-.bubble{max-width:65%}
-#page.account{column-count:2;column-gap:18px}
-#page.account>*{break-inside:avoid}
-#page.account>h2{column-span:all;margin-bottom:14px}
-#page.account>.dc{display:inline-block;width:100%;margin-top:0}
-#page.user{max-width:520px;margin:0 auto}
-#sheet{left:280px;right:20px;bottom:20px}
-}
+/* desktop layout */
+/* message times */
+.msg time{font-size:11px;color:var(--dim);font-weight:600}
+.msg a{gap:6px;flex-wrap:wrap}
+/* cropper */
+#cropper{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px;background:rgb(3 8 18 / .82);overflow-y:auto}
+#cropper .card{width:100%;max-width:492px;margin:auto;background:var(--page);text-align:center}
+#cropper canvas{display:block;margin:10px auto;border-radius:12px;touch-action:none;cursor:grab;outline:2px solid #fff;max-width:100%}
+#cropper canvas.round{border-radius:50%}
+#cropper input[type=range]{padding:0;background:none;border:0;box-shadow:none}
+/* calendar */
+.month{display:flex;align-items:center;justify-content:space-between}
+.month b{font:600 22px "Crimson Text",Georgia,serif;margin:0}
+.month button{margin:0;min-width:46px;font-size:20px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.days span{font-size:11px;font-weight:800;color:var(--dim)}
+.days button{position:relative;min-width:0;min-height:42px;margin:0;padding:0;border-radius:14px;box-shadow:none}
+.days button.today{border:2px solid var(--accent)}
+.days button.has::after{content:"";position:absolute;left:50%;bottom:4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#ffd43b;box-shadow:0 0 0 1px #24324a}
+.event{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--edge)}
+.event>div{flex:1;min-width:0}
+.event button.small{margin:0;min-height:34px;padding:2px 12px;font-size:12px}
+input[type=time]{display:block;min-height:50px}
+nav a.cal{display:none}
+body.desk nav a.cal{display:flex}
+body.desk{padding-left:260px}
+body.desk main{max-width:1120px;padding:28px 32px 40px}
+body.desk nav{left:20px;top:20px;bottom:20px;right:auto;width:220px;margin:0;flex-direction:column;gap:4px;padding:12px;overflow:hidden auto}
+body.desk nav::before{content:"ETERNAL SMP";font:400 24px/1.2 "Crimson Text",Georgia,serif;text-align:center;padding:12px 0 18px}
+body.desk nav a{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 14px;font-size:15px;border-radius:18px}
+body.desk nav a:hover{color:var(--ink);background:rgb(255 255 255 / .2)}
+body.desk nav a.on:hover{background:none}
+body.desk nav a.new::after{top:19px;right:14px}
+body.desk #drop{border-radius:18px}
+body.desk #widgets{grid-template-columns:repeat(4,1fr);gap:18px}
+body.desk .widget.w{grid-column:span 2}
+body.desk .widget.w[data-id=hero],body.desk .widget.w[data-id=news]{grid-column:1/-1}
+body.desk .widget>.hero{padding:44px 16px}
+body.desk a.card:hover{transform:translateY(-3px)}
+body.desk button:hover:not(:disabled){filter:brightness(1.07)}
+body.desk #chat{height:calc(100dvh - 215px)}
+body.desk .bubble{max-width:65%}
+body.desk #page.account{column-count:2;column-gap:18px}
+body.desk #page.account>*{break-inside:avoid}
+body.desk #page.account>h2{column-span:all;margin-bottom:14px}
+body.desk #page.account>.dc{display:inline-block;width:100%;margin-top:0}
+body.desk #page.user{max-width:520px;margin:0 auto}
+body.desk #sheet{left:280px;right:20px;bottom:20px}
 </style>
 </head>
 <body>
@@ -269,10 +292,11 @@ const ART = {
   member:"bbbbbbbb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bwwwwwwb|bbbbbbbb",
   green:"..ggg..|.gwggg.|ggggggg|ggggggg|ggggggg|.ggggg.|..ggg..",
   red:"..rrr..|.rwrrr.|rrrrrrr|rrrrrrr|rrrrrrr|.rrrrr.|..rrr..",
+  cal:".k....k.|rrrrrrrr|rrrrrrrr|wwwwwwww|wbwbwbww|wwwwwwww|wbwbwrww|wwwwwwww",
   game:".kkkkkkkk.|kkwkkkkrkk|kwwwkkbkyk|kkwkkkkgkk|kkkkkkkkkk|kkk....kkk|kk......kk"
 };
 const EMOJI = {"🏠":"home","💬":"chat","📣":"horn","📢":"horn","🏰":"castle","❓":"ask","💡":"bulb","👤":"user","📷":"camera","⏳":"wait",
-  "🖼":"image","☀":"sun","🌙":"moon","⭐":"star","🟦":"member","🟢":"green","🔴":"red","🎮":"game"};
+  "🖼":"image","☀":"sun","🌙":"moon","⭐":"star","🟦":"member","🟢":"green","🔴":"red","🎮":"game","📅":"cal"};
 
 function icon(name) {
   const NS = "http://www.w3.org/2000/svg", rows = ART[name].split("|");
@@ -491,7 +515,10 @@ function editCharacter(page, redraw = () => {}) {
       if (!chosen) return;
       pick.disabled = true;
       try {
-        const blob = await shrink(chosen, column === "avatar" ? 320 : 1000);
+        const blob = await crop(chosen, column === "avatar"
+          ? {title:"Profile picture", shapes:[["Square", 1]], round:true, max:320}
+          : {title:"Banner picture", shapes:[["Banner", 3]], max:1000});
+        if (!blob) { pick.disabled = false; return; }
         if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
         const path = `${me.id}/${column}-${Date.now()}.${blob.type.split("/")[1]}`;
         const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
@@ -559,7 +586,9 @@ function showChat(room, page) {
     const who = el("b", (m.profiles.role === "staff" ? "⭐ " : "") + m.profiles.username);
     if (m.profiles.color) who.style.color = m.profiles.color;
     const profile = el("a"); profile.href = `#/user/${m.user_id}`;
-    profile.append(face(m.profiles), who);
+    const time = el("time", when(m.created_at)); time.dateTime = m.created_at;
+    time.title = new Date(m.created_at).toLocaleString();
+    profile.append(face(m.profiles), who, time);
     const bubble = el("div", "", "bubble"), acts = el("div", "", "acts");
     bubble.append(...content(m.body));
     row.append(profile, bubble, acts);
@@ -584,7 +613,7 @@ function showChat(room, page) {
   const paint = data => {
     const atBottom = first || list.scrollHeight - list.scrollTop - list.clientHeight < 60;
     const wanted = data.map((m, i) => {
-      const p = m.profiles, key = JSON.stringify([m.body, p.username, p.role, p.color, p.avatar]);
+      const p = m.profiles, key = JSON.stringify([m.body, p.username, p.role, p.color, p.avatar, when(m.created_at)]);
       let item = rows.get(m.id);
       if (!item || item.key !== key) {
         const node = makeRow(m);
@@ -630,10 +659,11 @@ function showChat(room, page) {
   file.onchange = async () => {
     const chosen = file.files[0];
     file.value = "";
-    if (!chosen || !confirm("Send this picture?")) return;
+    if (!chosen) return;
     pick.disabled = true; setText(pick, "⏳");
     try {
-      const blob = await shrink(chosen);
+      const blob = await crop(chosen, {title:"Send a picture", done:"Send", shapes:SHAPES});
+      if (!blob) { pick.disabled = false; setText(pick, "📷"); return; }
       if (blob.size > 2097152) throw new Error("Picture is too big (2 MB limit)");
       const path = `${me.id}/${Date.now()}.${blob.type.split("/")[1]}`;
       const up = await db.storage.from("pictures").upload(path, blob, {contentType: blob.type});
@@ -711,16 +741,217 @@ function showAccount(page) {
   }
 }
 
+// ---------- Message times ----------
+function when(iso) {
+  const d = new Date(iso), now = new Date(), yesterday = new Date(now.getTime() - 864e5);
+  const clock = d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  if (d.toDateString() === now.toDateString()) return clock;
+  if (d.toDateString() === yesterday.toDateString()) return "Yesterday " + clock;
+  const date = {month:"short", day:"numeric"};
+  if (d.getFullYear() !== now.getFullYear()) date.year = "numeric";
+  return d.toLocaleDateString([], date) + ", " + clock;
+}
+
+// ---------- Crop a picture before using it ----------
+// Resolves to the cropped picture, or null if cancelled. GIFs are left alone so they stay animated.
+async function crop(file, {title = "Crop picture", done = "Use picture", shapes = [["Picture", 0]], round = false, max = 1280, type = "image/jpeg"} = {}) {
+  if (file.type === "image/gif") return confirm(`${done}: this GIF? (GIFs can't be cropped)`) ? file : null;
+  const img = await createImageBitmap(file);
+  return new Promise(resolve => {
+    const shade = el("div"); shade.id = "cropper";
+    const panel = el("div", "", "card");
+    const view = el("canvas"); if (round) view.className = "round";
+    const zoom = el("input"); Object.assign(zoom, {type:"range", min:1, max:5, step:.01, value:1});
+    zoom.setAttribute("aria-label", "Zoom");
+    let fw = 0, fh = 0, base = 1, z = 1, x = 0, y = 0;
+    const paint = () => {
+      const s = base * z;
+      x = Math.min(0, Math.max(fw - img.width * s, x)); y = Math.min(0, Math.max(fh - img.height * s, y));
+      const g = view.getContext("2d");
+      g.clearRect(0, 0, view.width, view.height);
+      const q = view.width / fw;
+      g.drawImage(img, x * q, y * q, img.width * s * q, img.height * s * q);
+    };
+    const shape = ratio => {
+      const r = ratio || img.width / img.height;
+      const roomW = Math.min(innerWidth - 56, 460), roomH = innerHeight * .5;
+      fw = Math.min(roomW, roomH * r); fh = fw / r;
+      const q = Math.min(devicePixelRatio || 1, 2);
+      view.width = Math.round(fw * q); view.height = Math.round(fh * q);
+      view.style.width = fw + "px"; view.style.height = fh + "px";
+      base = Math.max(fw / img.width, fh / img.height); z = 1; zoom.value = 1;
+      x = (fw - img.width * base) / 2; y = (fh - img.height * base) / 2;
+      paint();
+    };
+    // zoom while keeping the point (px,py) under the finger
+    const zoomTo = (next, px = fw / 2, py = fh / 2) => {
+      next = Math.min(5, Math.max(1, next));
+      x = px - (px - x) * next / z; y = py - (py - y) * next / z;
+      z = next; zoom.value = z; paint();
+    };
+    zoom.oninput = () => zoomTo(+zoom.value);
+    const fingers = new Map();
+    view.onpointerdown = e => { view.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); };
+    view.onpointerup = view.onpointercancel = e => fingers.delete(e.pointerId);
+    view.onpointermove = e => {
+      const old = fingers.get(e.pointerId);
+      if (!old) return;
+      const now = [e.clientX, e.clientY], other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
+      fingers.set(e.pointerId, now);
+      if (!other) { x += now[0] - old[0]; y += now[1] - old[1]; paint(); return; }
+      const gap = Math.hypot(old[0] - other[0], old[1] - other[1]), box = view.getBoundingClientRect();
+      x += (now[0] - old[0]) / 2; y += (now[1] - old[1]) / 2;
+      zoomTo(z * Math.hypot(now[0] - other[0], now[1] - other[1]) / (gap || 1),
+        (now[0] + other[0]) / 2 - box.left, (now[1] + other[1]) / 2 - box.top);
+    };
+    view.onwheel = e => {
+      e.preventDefault();
+      const box = view.getBoundingClientRect();
+      zoomTo(z * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - box.left, e.clientY - box.top);
+    };
+    const close = result => { removeEventListener("hashchange", cancel); shade.remove(); img.close?.(); resolve(result); };
+    const cancel = () => close(null);
+    addEventListener("hashchange", cancel);
+    const use = button(done, () => {
+      const s = base * z, sw = fw / s, sh = fh / s;
+      const k = Math.min(1, max / Math.max(sw, sh));
+      const out = document.createElement("canvas");
+      out.width = Math.max(1, Math.round(sw * k)); out.height = Math.max(1, Math.round(sh * k));
+      const g = out.getContext("2d");
+      if (type === "image/jpeg") { g.fillStyle = "#fff"; g.fillRect(0, 0, out.width, out.height); }
+      g.drawImage(img, -x / s, -y / s, sw, sh, 0, 0, out.width, out.height);
+      use.disabled = true;
+      out.toBlob(close, type, 0.85);
+    });
+    use.className = "pick";
+    panel.append(el("b", title), el("small", "Drag to move. Pinch or slide to zoom."), view, zoom);
+    if (shapes.length > 1) {
+      const row = el("div");
+      shapes.forEach(([name, ratio], i) => {
+        const b = button(name, () => { row.querySelectorAll("button").forEach(o => o.classList.toggle("pick", o === b)); shape(ratio); });
+        if (!i) b.className = "pick";
+        row.append(b);
+      });
+      panel.append(row);
+    }
+    panel.append(use, button("Cancel", cancel));
+    shade.append(panel); document.body.append(shade);
+    shape(shapes[0][1]);
+  });
+}
+const SHAPES = [["Full", 0], ["Square", 1], ["Wide", 16 / 9], ["Tall", 3 / 4]];
+const asData = blob => new Promise((done, bad) => {
+  const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob);
+});
+
+// ---------- Events calendar ----------
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// Events without a time are saved at 12:00 UTC so the date is the same for everyone
+const eventDay = e => e.all_day ? e.starts_at.slice(0, 10) : dayKey(new Date(e.starts_at));
+const eventTime = e => e.all_day ? "All day" : new Date(e.starts_at).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+const niceDay = key => new Date(key + "T12:00").toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"});
+async function loadEvents() {
+  const {data, error} = await db.from("events").select("*, profiles(username)").order("starts_at").limit(500);
+  return error ? null : data;
+}
+const upcoming = list => list.filter(e => eventDay(e) >= dayKey(new Date()));
+
+async function fillEvents(card) {
+  const note = card.querySelector("small");
+  if (!db) { note.textContent = "Chat is not set up yet."; return; }
+  const list = await loadEvents();
+  card.querySelectorAll(".line").forEach(x => x.remove());
+  const next = list ? upcoming(list).slice(0, 3) : [];
+  note.textContent = !list ? "Tap to open the calendar." : next.length ? "" : "No events yet. Tap to add one.";
+  next.forEach(e => card.append(el("div", `${niceDay(eventDay(e))}: ${e.title}`, "line")));
+}
+
+function showCalendar(page) {
+  page.append(el("h2", "📅 Events"), el("small", "Tap a day to see it or add an event"));
+  const cal = el("div", "", "card"), dayCard = el("div", "", "card"), soon = el("div", "", "card");
+  const form = el("form", "", "card");
+  page.append(cal, dayCard, form, soon);
+  let events = [], problem = "", picked = dayKey(new Date()), month = new Date();
+  month.setDate(1);
+  const canAdd = me && !me.banned;
+
+  const line = e => {
+    const row = el("div", "", "event");
+    const info = el("div");
+    info.append(el("b", e.title), el("small", `${niceDay(eventDay(e))} · ${eventTime(e)} · by ${e.profiles.username}`));
+    if (e.note) info.append(el("div", e.note, "text"));
+    row.append(info);
+    if (me && !me.banned && (e.user_id === me.id || me.role === "staff")) {
+      const del = button("Delete", async () => {
+        if (!confirm(`Delete "${e.title}"?`)) return;
+        const {error} = await db.from("events").delete().eq("id", e.id);
+        if (!fail(error)) refresh();
+      });
+      del.className = "small"; row.append(del);
+    }
+    return row;
+  };
+
+  const draw = () => {
+    const head = el("div", "", "month");
+    const step = n => { month.setMonth(month.getMonth() + n); draw(); };
+    const back = button("‹", () => step(-1)), next = button("›", () => step(1));
+    back.setAttribute("aria-label", "Previous month"); next.setAttribute("aria-label", "Next month");
+    head.append(back, el("b", month.toLocaleDateString([], {month:"long", year:"numeric"})), next);
+    const grid = el("div", "", "days");
+    ["S","M","T","W","T","F","S"].forEach(d => grid.append(el("span", d)));
+    for (let i = 0; i < month.getDay(); i++) grid.append(el("i"));
+    const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    for (let n = 1; n <= count; n++) {
+      const key = dayKey(new Date(month.getFullYear(), month.getMonth(), n));
+      const b = button(String(n), () => { picked = key; draw(); });
+      if (key === dayKey(new Date())) b.classList.add("today");
+      if (key === picked) b.classList.add("pick");
+      if (events.some(e => eventDay(e) === key)) b.classList.add("has");
+      grid.append(b);
+    }
+    cal.replaceChildren(head, grid);
+    const todays = events.filter(e => eventDay(e) === picked);
+    dayCard.replaceChildren(el("b", niceDay(picked)), ...(todays.length ? todays.map(line) : [el("small", "Nothing on this day.")]));
+    const later = upcoming(events).slice(0, 20);
+    soon.replaceChildren(el("b", "Coming up"), ...(problem ? [el("small", problem)] : later.length ? later.map(line) : [el("small", "No events yet.")]));
+  };
+
+  if (canAdd) {
+    const title = el("input"); Object.assign(title, {name:"title", placeholder:"Event name", maxLength:60, required:true});
+    const time = el("input"); Object.assign(time, {name:"time", type:"time"}); time.setAttribute("aria-label", "Time");
+    const note = el("textarea"); Object.assign(note, {name:"note", placeholder:"Details (optional)", maxLength:300, rows:2});
+    const add = el("button", "Add event");
+    form.append(el("b", "Add an event"), title, el("small", "Time (leave empty for all day)"), time, note, add,
+      el("small", "It goes on the day you picked above. Everyone can see it."));
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      if (!title.value.trim()) return;
+      add.disabled = true;
+      const starts = time.value ? new Date(`${picked}T${time.value}`).toISOString() : `${picked}T12:00:00.000Z`;
+      const {error} = await db.from("events").insert({title: title.value.trim(), note: note.value.trim(), starts_at: starts, all_day: !time.value});
+      add.disabled = false;
+      if (fail(error)) return;
+      form.reset(); refresh();
+    };
+  } else {
+    form.append(el("small", me ? "You are banned." : "Sign in to add events."));
+  }
+
+  refresh = async () => {
+    const list = await loadEvents();
+    events = list || [];
+    problem = list ? "" : "The calendar is not set up yet. Run the new code in Supabase.";
+    draw();
+  };
+  draw();
+  refresh();
+}
+
 // ---------- Home widgets (layout is saved on this device) ----------
 const store = {
   get(key, other) { try { return JSON.parse(localStorage.getItem(key)) ?? other; } catch { return other; } },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
-};
-const toData = async file => {
-  const blob = await shrink(file);
-  return new Promise((done, bad) => {
-    const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob);
-  });
 };
 const TINTS = ["", "#0a84ff", "#ff5fa2", "#8b5cf6", "#22c55e", "#fb923c", "#64748b"];
 let editing = false;
@@ -747,6 +978,8 @@ const WIDGETS = {
     if (!me) return linkCard("#/account", "👤 Sign in", "Pick your chat name");
     const a = linkCard("#/account", me.username, me.role === "staff" ? "⭐ Staff" : "Member");
     a.prepend(face(me)); return a; }},
+  events: {name:"Upcoming events", size:"w", make() {
+    const a = linkCard("#/calendar", "📅 Upcoming events", ""); a.dataset.events = "1"; fillEvents(a); return a; }},
   latest: {name:"Latest in General", size:"w", make: () => preview("general", "💬 Latest in General")},
   newsfeed: {name:"Latest announcements", size:"w", make: () => preview("announcements", "📣 Latest announcements")},
   note: {name:"My note", size:"w", make() {
@@ -761,7 +994,11 @@ const WIDGETS = {
     file.onchange = async () => {
       if (!file.files[0]) return;
       try {
-        const data = await toData(file.files[0]);
+        const chosen = file.files[0];
+        file.value = "";
+        const blob = await crop(chosen, {title:"Photo widget", shapes:SHAPES, max:900});
+        if (!blob) return;
+        const data = await asData(blob);
         img.src = data; img.hidden = false;
         if (!store.set("photo", data)) alert("This picture is too big to remember.");
       } catch { alert("Could not open that picture."); }
@@ -781,12 +1018,20 @@ const WIDGETS = {
 Object.entries(TABS).forEach(([k, [icon, name, about]]) =>
   WIDGETS[k] = {name, size:"s", make: () => linkCard(`#/${k}`, `${icon} ${name}`, about)});
 
-const DEFAULT_HOME = ["hero","news","clock","me","general","announcements","latest","builds","help","suggestions","server","discord"];
+const DEFAULT_HOME = ["hero","news","events","clock","me","general","announcements","latest","builds","help","suggestions","server","discord"];
 const usable = id => WIDGETS[id] && (!WIDGETS[id].ok || WIDGETS[id].ok());
 const fresh = () => DEFAULT_HOME.map(id => ({id, size:WIDGETS[id].size, tint:""}));
 let layout = store.get("home", null);
 if (!Array.isArray(layout)) layout = fresh();
 const saveHome = () => store.set("home", layout);
+// Home screens saved before the calendar existed get the new widget once
+if (!store.get("hasEvents", false)) {
+  if (!layout.some(x => x.id === "events")) {
+    layout.splice(layout.findIndex(x => x.id === "news") + 1, 0, {id:"events", size:"w", tint:""});
+    saveHome();
+  }
+  store.set("hasEvents", true);
+}
 
 function preview(room, title) {
   const a = linkCard(`#/${room}`, title, "");
@@ -803,11 +1048,16 @@ async function fillPreview(card) {
   note.textContent = error ? "Could not load." : data.length ? "" : "Nothing yet.";
   if (error) return;
   data.slice().reverse().forEach(m => {
-    const text = m.body.startsWith(PICS) ? "📷 Picture" : m.body;
-    card.append(el("div", `${m.profiles.username}: ${text}`, "line"));
+    const line = el("div", "", "line");
+    if (m.body.startsWith(PICS)) setText(line, `${m.profiles.username}: 📷 Picture`);
+    else line.append(`${m.profiles.username}: ${m.body}`);
+    card.append(line);
   });
 }
-const refreshPreviews = () => document.querySelectorAll("#widgets [data-room]").forEach(fillPreview);
+const refreshPreviews = () => {
+  document.querySelectorAll("#widgets [data-room]").forEach(fillPreview);
+  document.querySelectorAll("#widgets [data-events]").forEach(fillEvents);
+};
 
 function tick(root = document) {
   const now = new Date();
@@ -974,7 +1224,23 @@ try {
 
 const weakDevice = (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4;
 const isLite = () => look.lite ?? weakDevice;
+// Desktop layout: chosen in My theme, or automatic on computers and "Desktop site"
+const computer = matchMedia("(min-width:1024px) and (pointer:fine)");
+const desktopSite = () => navigator.maxTouchPoints > 0 && /X11; Linux x86_64/.test(navigator.userAgent) && Math.min(screen.width, screen.height) < 600;
+const isDesk = () => look.layout === "desktop" || (look.layout !== "mobile" && (computer.matches || desktopSite()));
+function applyLayout() {
+  const desk = isDesk();
+  document.body.classList.toggle("desk", desk);
+  // a phone needs a wider page to fit the desktop layout
+  const view = desk && Math.min(screen.width, screen.height) < 600 ? "width=1100" : "width=device-width,initial-scale=1";
+  const meta = document.querySelector("meta[name=viewport]");
+  if (meta.content !== view) meta.content = view;
+  requestAnimationFrame(slide);
+}
+computer.addEventListener("change", applyLayout);
+
 function applyLook() {
+  applyLayout();
   // Looks saved before gradients only had a hue number
   if (!THEMES[look.theme]) look.theme = {335:"pink", 265:"purple", 135:"green", 28:"orange", 0:"red", 210:"grey"}[look.h] || "blue";
   const [, h, sat, accent, base, glow] = THEMES[look.theme], style = document.body.style;
@@ -1020,10 +1286,9 @@ function themeCard(page) {
     file.value = "";
     if (!chosen) return;
     try {
-      const blob = await shrink(chosen);
-      const data = await new Promise((done, bad) => {
-        const r = new FileReader(); r.onload = () => done(r.result); r.onerror = bad; r.readAsDataURL(blob);
-      });
+      const blob = await crop(chosen, {title:"Background picture", shapes:[["My screen", innerWidth / innerHeight], ...SHAPES]});
+      if (!blob) return;
+      const data = await asData(blob);
       wallpaper = data;
       applyLook();
       try { localStorage.setItem("wallpaper", data); }
@@ -1038,6 +1303,16 @@ function themeCard(page) {
   const saver = button("", () => { setLook({lite: !isLite()}); label(); });
   const label = () => saver.textContent = "Battery saver: " + (isLite() ? "On" : "Off");
   label();
+  const layouts = el("div");
+  [["auto","Auto"], ["mobile","Mobile"], ["desktop","Desktop"]].forEach(([value, name]) => {
+    const b = button(name, () => {
+      setLook({layout: value});
+      layouts.querySelectorAll("button").forEach(x => x.classList.toggle("pick", x === b));
+    });
+    b.classList.toggle("pick", (look.layout || "auto") === value);
+    layouts.append(b);
+  });
+  card.append(el("small", "Layout"), layouts);
   card.append(el("div"), dark, pick, file, remove, saver, el("small", "Turn Battery saver on if the site feels slow."));
   page.append(card);
 }
@@ -1049,7 +1324,7 @@ async function route() {
   const key = location.hash.split("/")[1] || "";
   if (db) await loadMe();
   if (mine !== turn) return;
-  const inner = key === "account" || key === "user" || Object.hasOwn(TABS, key);
+  const inner = key === "account" || key === "user" || key === "calendar" || Object.hasOwn(TABS, key);
   const page = el("div"); page.id = "page";
   $("page").replaceWith(page);
   page.className = key;
@@ -1062,12 +1337,13 @@ async function route() {
   if (inner && !db) page.append(el("div", "Chat is not set up yet: add the Supabase URL and key in index.html.", "card"));
   else if (key === "account") { showAccount(page); themeCard(page); }
   else if (key === "user") showUser(location.hash.split("/")[2], page);
+  else if (key === "calendar") showCalendar(page);
   else if (inner) {
     const [icon, name, about] = TABS[key];
     page.append(el("h2", `${icon} ${name}`), el("small", about));
     showChat(key, page);
   }
-  const order = ["", ...Object.keys(TABS), "account", "user"];
+  const order = ["", "calendar", ...Object.keys(TABS), "account", "user"];
   const at = Math.max(order.indexOf(inner ? key : ""), 0);
   if (at !== lastTab) motion(inner ? page : $("home"), [{transform:`translateX(${at > lastTab ? 56 : -56}px)`}, {transform:"none"}], 480);
   lastTab = at;
@@ -1078,9 +1354,10 @@ async function route() {
 
 applyLook();
 const drop = el("span"); drop.id = "drop"; $("tabs").append(drop);
-[["", "🏠", "Home"], ...Object.entries(TABS).map(([k, t]) => [k, t[0], t[1] === "Announcements" ? "News" : t[1] === "Suggestions" ? "Ideas" : t[1]]), ["account", "👤", "Sign in"]].forEach(([k, icon, label]) => {
+[["", "🏠", "Home"], ["calendar", "📅", "Events"], ...Object.entries(TABS).map(([k, t]) => [k, t[0], t[1] === "Announcements" ? "News" : t[1] === "Suggestions" ? "Ideas" : t[1]]), ["account", "👤", "Sign in"]].forEach(([k, icon, label]) => {
   const a = el("a"); a.href = `#/${k}`;
   a.append(el("i", icon), el("span", label)); $("tabs").append(a);
+  if (k === "calendar") a.className = "cal";
 });
 longPress();
 
@@ -1091,6 +1368,12 @@ if (!URL_.includes("YOUR-PROJECT") && window.supabase) {
     clearTimeout(pending);
     pending = setTimeout(() => { if (!document.hidden) { refresh(); badges(); refreshPreviews(); } }, 200);
   }).subscribe();
+  // Separate channel, so live chat keeps working even before the new tables exist
+  db.channel("extras")
+    .on("postgres_changes", {event:"*", schema:"public", table:"events"}, () => {
+      refreshPreviews(); if (location.hash === "#/calendar") refresh();
+    })
+    .subscribe();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); badges(); } });
 }
 addEventListener("hashchange", route);
